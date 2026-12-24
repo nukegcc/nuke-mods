@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <!-- only this page's own scripts run (scripts/remote-page.mjs fills in the policy with their hashes) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TC1nR8coV5g1Xsg0ZJC2LD54vN7objVUN7nsV3cCfUw=' 'sha256-wClVgBepER6UaUvSxEpULgQjcjoSqdrUNRIbRyZLUxg=' 'sha256-ajCcvtxMwqo0mwhs3vK8mz2//RYQ9ua72xzehN36zAE=' 'sha256-YUs0juvL6DiC5JqUT5wcaz+y09ZPG8TzwN6tSJDL92U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' wss://nuke-relay.nuke-gcc.workers.dev https://www.wikidata.org https://en.wikipedia.org https://ar.wikipedia.org; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TC1nR8coV5g1Xsg0ZJC2LD54vN7objVUN7nsV3cCfUw=' 'sha256-wClVgBepER6UaUvSxEpULgQjcjoSqdrUNRIbRyZLUxg=' 'sha256-N9Jus6Aw0IMlD9nLquQonzNCo/S+wT6RY9uTqN6j6c4=' 'sha256-YUs0juvL6DiC5JqUT5wcaz+y09ZPG8TzwN6tSJDL92U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' wss://nuke-relay.nuke-gcc.workers.dev https://www.wikidata.org https://en.wikipedia.org https://ar.wikipedia.org; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0e0a0a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -16,7 +16,7 @@
 <link rel="icon" href="remote-icon.png" />
 <link rel="apple-touch-icon" href="remote-app.png" />
 <title>NUKE GG</title>
-<script src="rx-game.js?v=e174bd3ed8" defer></script>
+<script src="rx-game.js?v=3fd557a3d0" defer></script>
 <!-- opens fast: the font never holds the first paint back (the phone's own font shows first; remote-sw.js keeps it on
      the phone for next time). No inline handler (the page's CSP): the script under it turns the sheet on once it loaded -->
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
@@ -221,18 +221,7 @@
   .cats button.on { background: var(--red); border-color: var(--red); color: #fff; }
   .catoff { display: none !important; }
   .catempty { text-align: center; color: var(--dim); font-size: 13.5px; line-height: 1.7; padding: 34px 16px; background: var(--card); border: 1px dashed var(--line); border-radius: 24px; margin: 0 0 12px; }
-  /* settings: groups that open */
-  details.grp { background: var(--card); border: 1px solid var(--line); border-radius: 24px; margin-bottom: 10px; overflow: hidden; }
-  details.grp > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 16px; font-weight: 700; font-size: 15px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  details.grp > summary::-webkit-details-marker { display: none; }
-  details.grp > summary i { font-style: normal; font-size: 18px; }
   /* how a group stands: one word in a small pill (owner's pick B, 2026-10-25): gold «شغّال» / «بعضها», calm «مطفي» / a count */
-  details.grp > summary small { margin-inline-start: auto; border-radius: 999px; padding: 2px 10px; font-weight: 700; font-size: 12.5px; color: var(--dim); background: rgba(255,255,255,.06); }
-  details.grp > summary small:empty { display: none; }
-  details.grp > summary small.on { color: var(--gold); background: rgba(255,201,60,.14); }
-  details.grp > summary::after { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-right: 2px solid var(--dim); border-bottom: 2px solid var(--dim); transform: rotate(45deg); margin-top: -4px; transition: transform .2s; }
-  details.grp[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
-  details.grp > .in { padding: 0 12px 14px; }
   /* «صوّر الخطأ بجوالك» */
   .errcall { display: grid; justify-items: center; gap: 4px; text-align: center; padding: 4px 2px 2px; }
   .errcall svg { width: 30px; height: 30px; color: #ff8a1f; }
@@ -331,7 +320,6 @@
   .limitline { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--gold); font-size: 13px; font-weight: 700; }
   .now .limitline button { background: rgba(255,201,60,.16); color: var(--gold); border: 1px solid rgba(255,201,60,.45); }
   .setrow.top { padding-bottom: 6px; }
-  .chips.pad { margin: 0 4px 8px; }
   .timerow { display: flex; align-items: center; gap: 12px; margin: 4px 4px 10px; }
   .tpick { height: 54px; min-width: 156px; border-radius: 16px; border: 1px solid var(--line); background: var(--card2); color: #fff; font: inherit; font-size: 22px; font-weight: 700; padding: 0 14px; color-scheme: dark; font-variant-numeric: tabular-nums; text-align: center; }
   .tpick:disabled { opacity: .4; }
@@ -516,7 +504,7 @@
   :root { --tex-red: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%228%22%20height%3D%228%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c92b21%22/%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2493a%22/%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b8261d%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c92b21%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2493a%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2493a%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2493a%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b8261d%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b8261d%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2493a%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c92b21%22/%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2493a%22/%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c92b21%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b8261d%22/%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b8261d%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c92b21%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b8261d%22/%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e0352a%22/%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d63126%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2493a%22/%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b8261d%22/%3E%3C/svg%3E"); --tex-dark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%228%22%20height%3D%228%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232d2425%22/%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232d2425%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23241d1e%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23241d1e%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262021%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23241d1e%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2223%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232d2425%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232d2425%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262021%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232d2425%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2223%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2223%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232d2425%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23241d1e%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23241d1e%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2223%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262021%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2223%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232d2425%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232d2425%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262021%22/%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232d2425%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232d2425%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2223%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2223%22/%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262021%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262021%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2223%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2223%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262021%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262021%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262021%22/%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232d2425%22/%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262021%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262021%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231f1819%22/%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262021%22/%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23302728%22/%3E%3C/svg%3E"); --tex-lava: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%228%22%20height%3D%228%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff8a1f%22/%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff7a1a%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff8a1f%22/%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff8a1f%22/%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f25a20%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff8a1f%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff7a1a%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff7a1a%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f25a20%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f25a20%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff8a1f%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f25a20%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff8a1f%22/%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff7a1a%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff8a1f%22/%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff7a1a%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff7a1a%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff7a1a%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ef3b2d%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffa53c%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f25a20%22/%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff7a1a%22/%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff7a1a%22/%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f25a20%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f25a20%22/%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f25a20%22/%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff8a1f%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ffc93c%22/%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f25a20%22/%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff7a1a%22/%3E%3C/svg%3E"); --tex-grass: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233fae3f%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233fae3f%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233fae3f%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233fae3f%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233fae3f%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233fae3f%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233fae3f%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233fae3f%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2345b545%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2345b545%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2345b545%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2345b545%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2345b545%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2345b545%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2345b545%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2345b545%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236fe06f%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236fe06f%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236fe06f%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236fe06f%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236fe06f%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236fe06f%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236fe06f%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236fe06f%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237ae87a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237ae87a%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237ae87a%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237ae87a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237ae87a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237ae87a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237ae87a%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237ae87a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234cbf4c%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234cbf4c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234cbf4c%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234cbf4c%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234cbf4c%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234cbf4c%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234cbf4c%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234cbf4c%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2358cc58%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2358cc58%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2358cc58%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2358cc58%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2358cc58%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2358cc58%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2358cc58%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2358cc58%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235fd35f%22%2F%3E%3C%2Fsvg%3E"); --warm: #2e2324; --f-num: "Rajdhani", "Baloo Bhaijaan 2", sans-serif; }
   html, body { font-family: "Baloo Bhaijaan 2", system-ui, sans-serif; }
   /* cards: soft corners, one thin warm line, no shadow; a box inside a card has no line */
-  section, details.grp, .catempty, .now { border: 0; border-radius: 18px; box-shadow: inset 0 0 0 1.5px var(--warm); }
+  section, .catempty, .now { border: 0; border-radius: 18px; box-shadow: inset 0 0 0 1.5px var(--warm); }
   .catempty { box-shadow: inset 0 0 0 1.5px var(--warm); border-style: none; display: grid; justify-items: center; gap: 12px; }
   .catempty .ei { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: var(--gold); image-rendering: pixelated;
     background: linear-gradient(rgb(23 18 19 / .4), rgb(23 18 19 / .4)), var(--tex-dark) 0 0 / 24px 24px; box-shadow: inset 0 0 0 1.5px #000, inset 0 2px 0 rgb(140 118 119 / .45); }
@@ -659,10 +647,7 @@
     background: var(--tex-dark) 0 0 / 12px 12px; box-shadow: inset 0 0 0 1.5px #000, inset 0 2px 0 rgb(255 255 255 / .15); color: var(--gold); font-style: normal; }
   section h2 .hm i svg { width: 15px; height: 15px; }
   .dashbtn i.hmi { width: 40px; height: 40px; border-radius: 11px; }
-  .dashbtn i.hmi svg { width: 22px; height: 22px; }  /* a settings group's mark: its icon inside a small block, like the desktop's headings */
-  details.grp > summary i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; image-rendering: pixelated;
-    background: var(--tex-dark) 0 0 / 12px 12px; box-shadow: inset 0 0 0 1.5px #000, inset 0 2px 0 rgb(255 255 255 / .15); color: var(--gold); }
-  details.grp > summary i svg { width: 17px; height: 17px; }
+  .dashbtn i.hmi svg { width: 22px; height: 22px; }
   /* the waiting spinner: a lava ring */
   .spin { border-color: rgba(255,255,255,.12); border-top-color: #ff8a1f; }
   @media (prefers-reduced-motion: reduce) { .sw::before, .cats button.on { transition: none; animation: none; } }
@@ -693,12 +678,12 @@
   section h2, p.sub, .errres > b:first-child { font-size: var(--fs-body); font-weight: 600; color: var(--dim); }
   p.sub { margin: 14px 4px 10px; }
   section h2 .more { font-size: var(--fs-body); }
-  details.grp > summary, .sheet h3, .errcall b, .errres h3, .dashbtn b, .apphead b, .vtop b { font-size: var(--fs-card); }
+  .sheet h3, .errcall b, .errres h3, .dashbtn b, .apphead b, .vtop b { font-size: var(--fs-card); }
   .now b { font-size: var(--fs-title); }
   /* rows: title 14, the line under it 12.5 on its own line */
   .setrow b, .priv b, .pr .t b, .out, .pcrow, .kv .r, .drv .n, .dl .n, .sd b, .frow b, .tr .n, .row .n, .arow .n, .stp, .toast { font-size: var(--fs-row); }
   .setrow small, .priv small, .pr .t small, .out small, .pcrow small, .kv .r b small, .drv .n em, .dl .n em, .sd small, .frow small,
-  details.grp > summary small, .dashbtn small, .errcall small, .timerow .muted, .hint, .banner small, .crumbs, .apphead small, .vtop small {
+  .dashbtn small, .errcall small, .timerow .muted, .hint, .banner small, .crumbs, .apphead small, .vtop small {
     font-size: var(--fs-hint); line-height: var(--lh-text);
   }
   .setrow small, .dashbtn small, .errcall small { display: block; margin-top: 2px; }
@@ -735,11 +720,8 @@
   .scene.add { line-height: 1.5; }
   .grid, .stats, .week, .apps, .deck, .modes, .speed, .games, .sgrid { gap: var(--sp-tile); }
   /* cards: the same inside and between */
-  section, details.grp, .now, .catempty, .dashbtn, .banner { margin-bottom: var(--sp-section); }
+  section, .now, .catempty, .dashbtn, .banner { margin-bottom: var(--sp-section); }
   section, .errres { padding: var(--sp-card); }
-  details.grp > .in { padding: 0 var(--sp-card) var(--sp-card); }
-  /* a settings group with nothing on its side keeps its arrow at the far edge, like the others */
-  details.grp > summary:not(:has(small))::after { margin-inline-start: auto; }
   /* the category row runs to the screen's edges, so a long row scrolls out of sight instead of being cut at the card's edge */
   .cats { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
   /* «العب مع ربعك»: the row's button keeps its distance from the edge */
@@ -1456,6 +1438,157 @@
   @media (orientation: portrait) { .cats button { flex-direction: column; min-height: 54px; } }
   @media (max-width: 359px) { .cats button { font-size: 10.5px; letter-spacing: -.3px; } .cats button svg { width: 18px; height: 18px; } .rcv { gap: 8px; } .rcv .vol b { min-width: 52px; font-size: 22px; } }
   @media (orientation: landscape) and (max-height: 520px) { .now.stage img { aspect-ratio: auto; height: 42dvh; } }
+
+  /* ===== while you play (2026-12-24): your game's mods, «فوق اللعبة», the crosshair — three tiles under the game, one sheet ===== */
+  .play3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-tile); margin-bottom: 12px; }
+  .play3.hidden { display: none; }
+  .play3 button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 86px; padding: 10px 4px 8px; border-radius: 16px; background: #171112; box-shadow: inset 0 0 0 1.5px var(--warm); font-size: var(--fs-body); font-weight: 700; line-height: 1.5; }
+  .play3 svg { width: 24px; height: 24px; color: rgb(255 255 255 / .8); }
+  .play3 small { font-size: 11.5px; font-weight: 500; color: var(--dim); line-height: 1.5; }
+  .play3 button:active { translate: 0 2px; }
+  #playSheet .splitb { flex: none; margin-bottom: 14px; }
+  #playSheet .scroll { padding-bottom: 12px; overflow-x: clip; scrollbar-width: none; }
+  #playSheet .scroll::-webkit-scrollbar { display: none; }
+  #playSheet .setrow { padding: 10px 2px; min-height: 56px; }
+  #playSheet .setrow > div { min-width: 0; }
+  #playSheet h4 { margin: 18px 2px 8px; font-size: var(--fs-row); font-weight: 700; }
+  #playSheet h4:first-child { margin-top: 4px; }
+  .plempty { display: grid; justify-items: center; text-align: center; padding: 36px 18px; gap: 6px; }
+  .plempty svg { width: 44px; height: 44px; color: rgb(255 255 255 / .5); margin-bottom: 6px; }
+  .plempty b { font-size: var(--fs-card); }
+  .plempty p { margin: 0 0 14px; }
+  .plsay { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: rgb(255 201 60 / .1); color: var(--gold); font-size: var(--fs-body); font-weight: 600; line-height: 1.6; }
+  .plsay span { flex: 1; min-width: 0; }
+  .plsay button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 11px; background: var(--red); color: #fff; font-weight: 700; }
+  /* a timer going: its bar runs down behind the words */
+  .tmr { position: relative; display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 6px 14px; margin-bottom: 8px; border-radius: 14px; overflow: hidden; background: rgb(0 0 0 / .4); }
+  .tmr i { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--w, 100%); background: var(--c); opacity: .28; }
+  .tmr > * { position: relative; }
+  .tmr > i { position: absolute; }
+  .tmr span { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+  .tmr b { font-family: var(--f-num); font-size: 26px; font-weight: 700; direction: ltr; }
+  .tmr button { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgb(255 255 255 / .1); }
+  .tmr button svg { width: 18px; height: 18px; }
+  .tmgo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-tile); }
+  .tmgo button { min-width: 0; min-height: 72px; padding: 8px 6px; border-radius: 14px; background: #1d1516; box-shadow: inset 0 0 0 1.5px var(--warm); font-size: var(--fs-hint); font-weight: 600; line-height: 1.5; color: var(--dim); overflow-wrap: anywhere; }
+  .tmgo button b { display: block; font-family: var(--f-num); font-size: 25px; line-height: 1.25; color: #fff; direction: ltr; }
+  .tmgo.own button { border-bottom: 4px solid var(--c); }
+  .tmgo button:active { translate: 0 2px; }
+  #hudNote { height: auto; min-height: 150px; padding: 12px 14px; line-height: 1.8; resize: none; font-size: 16px; }
+  /* where the counter sits: his game's picture with six places */
+  .plpic { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #1d1719 center / cover; box-shadow: inset 0 0 0 1.5px var(--warm); margin-bottom: 14px; }
+  .plpic::before { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .25); }
+  .plpic button { position: absolute; width: 33.34%; height: 50%; background: none; display: flex; padding: 8px; direction: ltr; }
+  .plpic button::before { content: ""; width: 30px; height: 12px; border-radius: 5px; border: 1.5px dashed rgb(255 255 255 / .6); }
+  .plpic button.on::before { content: none; }
+  .plpic button span { font: 700 13px/1.5 var(--f-num); color: var(--c); background: rgb(0 0 0 / .55); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+  .plpic [data-corner^="t"] { top: 0; align-items: flex-start; } .plpic [data-corner^="b"] { bottom: 0; align-items: flex-end; }
+  .plpic [data-corner$="l"] { left: 0; justify-content: flex-start; } .plpic [data-corner$="c"] { left: 33.33%; justify-content: center; } .plpic [data-corner$="r"] { right: 0; justify-content: flex-end; }
+  .dots { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); justify-items: center; gap: 6px; }
+  .dots button { width: 44px; height: 44px; border-radius: 50%; background: none; display: grid; place-items: center; padding: 0; }
+  .dots button::before { content: ""; width: 28px; height: 28px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25); }
+  .dots button.on { box-shadow: inset 0 0 0 2.5px var(--gold); }
+  .plchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .plchips button { min-height: 42px; padding: 0 13px; border-radius: 12px; background: #1d1516; box-shadow: inset 0 0 0 1.5px var(--warm); color: var(--dim); font-size: var(--fs-body); font-weight: 600; }
+  .plchips button.on { color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 201 60 / .85); }
+  /* the crosshair: the mark at its real shape over the game, then the ready ones */
+  .xhview { position: relative; height: 172px; border-radius: 16px; overflow: hidden; display: grid; place-items: center; background: #241c1d center / cover; box-shadow: inset 0 0 0 1.5px var(--warm); margin-bottom: 4px; flex: none; }
+  .xhview::before { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .3); }
+  .xhview img { position: relative; width: 160px; height: 160px; transition: opacity .15s; }
+  .xhview.off img { opacity: .35; }
+  .xhscroll { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 10px; scrollbar-width: none; }
+  .xhscroll::-webkit-scrollbar { display: none; }
+  .xhscroll button { flex: none; min-height: 42px; padding: 0 14px; border-radius: 12px; background: #1d1516; box-shadow: inset 0 0 0 1.5px var(--warm); color: var(--dim); font-size: var(--fs-body); font-weight: 600; white-space: nowrap; }
+  .xhscroll button.on { color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 201 60 / .85); }
+  /* two rows that slide sideways: the colour and the sizes stay right under them */
+  .xhgrid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 66px); grid-auto-columns: 66px; gap: 8px; min-height: 140px; overflow-x: auto; scrollbar-width: none; }
+  .xhgrid::-webkit-scrollbar { display: none; }
+  .xhgrid > p { width: calc(100vw - 40px); max-width: 440px; }
+  .xhgrid button { position: relative; aspect-ratio: 1; border-radius: 14px; background: #1d1516; box-shadow: inset 0 0 0 1.5px var(--warm); display: grid; place-items: center; overflow: hidden; padding: 0; }
+  .xhgrid button.on { box-shadow: inset 0 0 0 2px var(--gold); }
+  .xhgrid img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 200px; height: 200px; max-width: none; }
+  .xhgrid .own img { width: 70%; height: 70%; object-fit: contain; }
+  .plsl { display: flex; align-items: center; gap: 12px; margin: 0 2px; }
+  .plsl span { flex: none; width: 58px; font-size: var(--fs-body); font-weight: 600; }
+  .plsl b { flex: none; min-width: 34px; font: 700 20px/1 var(--f-num); text-align: left; direction: ltr; }
+  .plsl.hidden { display: none; }
+  .plsl.vol { margin: 0 2px; } .plsl.vol b { font-size: 20px; } .plsl.vol input { height: 48px; min-width: 0; }
+  /* a game's mods: its picture, its name, how it went, a switch */
+  .mdrow { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 8px 0; border-top: 1px solid rgb(255 255 255 / .07); }
+  .mdrow:first-child { border-top: 0; }
+  .mdrow .mp { flex: none; width: 60px; height: 44px; border-radius: 10px; overflow: hidden; background: #241a1b; display: grid; place-items: center; font: 700 15px var(--f-num); color: rgb(255 255 255 / .4); direction: ltr; }
+  .mdrow .mp img { width: 100%; height: 100%; object-fit: cover; }
+  .mdrow > div { flex: 1; min-width: 0; }
+  .mdrow b { display: block; text-align: right; font-size: var(--fs-row); line-height: 1.45; overflow-wrap: anywhere; }
+  .mdrow small { font-size: var(--fs-hint); color: var(--dim); line-height: 1.6; }
+  .mdrow small.green { color: var(--green); } .mdrow small.gold { color: var(--gold); } .mdrow small.red { color: #ff7a6e; }
+  .mdrow.off .mp, .mdrow.off b { opacity: .5; }
+  .mdgame { width: 100%; background: none; text-align: start; }
+  .mdgame::after { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-left: 2px solid var(--dim); border-bottom: 2px solid var(--dim); transform: rotate(45deg); }
+
+  /* ⚙️ the settings page (2026-12-24) */
+  #tab-set .lab { display: flex; align-items: baseline; justify-content: space-between; margin: 24px 4px 10px; font-size: var(--fs-card); font-weight: 700; color: #fff; }
+  #tab-set .lab small { font-size: var(--fs-hint); font-weight: 500; color: var(--dim); }
+  #tab-set > .pushok + .lab { margin-top: 14px; }
+  .pushcard { text-align: center; padding: 18px 16px 16px; }
+  .pushcard h3 { margin: 16px 0 0; font-size: var(--fs-title); font-weight: 800; }
+  .pushcard .hint { margin: 4px 0 14px; }
+  .pushcard:has(#pushBtn.hidden) .hint { margin-bottom: 0; }
+  .note-eg { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 16px; background: rgb(255 255 255 / .08); text-align: start; }
+  .note-eg img { width: 34px; height: 34px; object-fit: contain; }
+  .note-eg div { flex: 1; min-width: 0; }
+  .note-eg b { display: block; font-size: var(--fs-row); line-height: 1.5; }
+  .note-eg small, .note-eg time { font-size: var(--fs-hint); color: var(--dim); }
+  .note-eg time { align-self: flex-start; }
+  .pushok { display: flex; align-items: center; gap: 7px; margin: 4px; font-size: var(--fs-row); font-weight: 600; color: var(--green); }
+  .pushok svg { width: 17px; height: 17px; flex-shrink: 0; }
+  /* each alert = a block: dark and faint while off, a stone block with the gold edge while on */
+  .als { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: var(--sp-tile); }
+  #gameAlerts, #battRow { display: contents; }
+  .al { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 88px; padding: 10px 6px 8px; border-radius: 16px;
+    background: #171112; color: var(--dim); font-size: var(--fs-body); font-weight: 600; line-height: 1.45; text-align: center; box-shadow: inset 0 0 0 1.5px var(--warm); }
+  .al svg { width: 24px; height: 24px; flex-shrink: 0; }
+  .al.on { color: #fff; text-shadow: 1px 1px 0 #000; image-rendering: pixelated; background: linear-gradient(rgb(255 255 255 / .05), rgb(0 0 0 / .12)), var(--tex-dark) 0 0 / 24px 24px;
+    box-shadow: inset 0 0 0 1.5px rgb(255 201 60 / .85), inset 0 3px 0 rgb(140 118 119 / .4), inset 0 -3px 0 rgb(0 0 0 / .55); }
+  .al.on svg { color: var(--gold); }
+  .al:active { translate: 0 2px; }
+  .al.wait { pointer-events: none; opacity: .6; }
+  .al2 { grid-column: span 2; position: relative; display: grid; }
+  .al2 .al { justify-content: flex-start; }
+  .al2:has(.on.al) .al { padding-bottom: 48px; }
+  .al2:has(#heatChips.hidden) .al { justify-content: center; padding-bottom: 8px; }
+  .al2 .al { flex-direction: row; justify-content: center; }
+  .al2 .splitb { position: absolute; inset-inline: 8px; bottom: 9px; }
+  .al2 .splitb button { min-height: 34px; font-family: var(--f-num); font-size: var(--fs-num-s); }
+  .als:has(#battRow:not(.hidden)) .al2 { grid-column: span 3; }
+  .als:has(#battRow:not(.hidden)) #restartSw { grid-column: span 2; }
+  .alsay { min-height: 1.7em; }
+  /* one split bar for a small choice: the picked part is a stone block with the gold edge (the app's own bar) */
+  .splitb { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: rgb(0 0 0 / .45); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07); }
+  .splitb button { flex: 1 1 auto; min-height: 38px; padding: 0 8px; border-radius: 9px; background: transparent; color: rgb(255 255 255 / .6); font-size: var(--fs-body); font-weight: 600; white-space: nowrap; }
+  .splitb button.on { color: #fff; text-shadow: 1px 1px 0 #000; image-rendering: pixelated; background: linear-gradient(rgb(255 255 255 / .06), rgb(0 0 0 / .1)), var(--tex-dark) 0 0 / 16px 16px;
+    box-shadow: inset 0 0 0 1.5px rgb(255 201 60 / .85), inset 0 2px 0 rgb(140 118 119 / .4), inset 0 -2px 0 rgb(0 0 0 / .5); }
+  .splitb button.wait { pointer-events: none; opacity: .6; }
+  /* one card, its rows parted by a thin line */
+  #tab-set .list { padding: 2px 14px; margin-bottom: 0; }
+  #tab-set .list > * + * { border-top: 1px solid rgb(255 255 255 / .07); }
+  #tab-set .list .setrow { padding: 12px 0; min-height: 60px; }
+  #tab-set .list .setrow > div { min-width: 0; }
+  #tab-set .list .setrow > .splitb { flex: 0 0 172px; }
+  #tab-set .list .setrow.col > .splitb { flex: none; }
+  #tab-set .list .wide { margin: 12px 0; }
+  .setl { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 10px 0; background: none; text-align: start; font-size: var(--fs-row); list-style: none; cursor: pointer; }
+  .setl::-webkit-details-marker { display: none; }
+  .setl b { flex: 1; line-height: 1.5; }
+  .setl small { font-size: var(--fs-hint); color: var(--dim); }
+  .setl::after { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-left: 2px solid var(--dim); border-bottom: 2px solid var(--dim); transform: rotate(45deg); }
+  details > .setl::after { transform: rotate(-45deg); translate: 0 -2px; }
+  details[open] > .setl::after { transform: rotate(135deg); translate: 0 2px; }
+  .setl.bye { color: #ff7a6e; }
+  .setl.bye::after { content: none; }
+  .setl:active { opacity: .7; }
+  #homeSteps { margin: 0; padding: 0 20px 14px 0; font-size: var(--fs-row); line-height: 1.9; color: rgb(255 255 255 / .75); }
+  #homeSteps li::marker { color: var(--gold); font-family: var(--f-num); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -1538,6 +1671,12 @@
       <div class="cats" role="tablist"><button role="tab" data-cat="mine" data-empty="ما لقينا ألعاب للحين.">ألعابك</button><button role="tab" data-cat="friends" data-empty="ثبّت مودات للعبة بالبيسي، وتقدر تسوي لها كود لربعك هنا.">ربعك</button><button role="tab" data-cat="fun" data-empty="">تحدّي</button><button role="tab" data-cat="soon" data-empty="">تنتظرها</button><button role="tab" data-cat="shots" data-empty="صوّر وأنت تلعب (زر F12 بستيم) وتطلع صورك هنا.">صورك</button><button role="tab" data-cat="steam" data-empty="ما فيه تحميلات ستيم الحين.">التحميلات</button></div>
       <p class="catempty hidden"></p>
       <div data-cat="mine" id="nowCard" class="now stage hidden"><img id="nowImg" alt="" /><div class="in"><b id="nowName" dir="auto"></b><div class="row"><span class="live" id="nowLive"></span><button id="nowClose">سكّرها</button><span id="nowAct" class="act"></span></div><div id="nowLimit" class="limitline hidden"><span id="nowLimitText"></span><button id="nowSnooze">خلّني نص ساعة</button></div></div></div>
+      <!-- while you play: the game's mods, «فوق اللعبة», the crosshair (each opens #playSheet) -->
+      <div data-cat="mine" id="playRow" class="play3 hidden">
+        <button data-play3="mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>المودات<small id="mdSum">شغّلها وطفّها</small></button>
+        <button data-play3="hud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>فوق اللعبة<small>مؤقت وملاحظة</small></button>
+        <button data-play3="xh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>التصويب<small>شكله ولونه</small></button>
+      </div>
       <section data-cat="steam" id="steamBox" class="hidden">
         <h2><span>تحميلات ستيم</span><span id="steamNote" class="was"></span></h2>
         <div id="steamList"></div>
@@ -1823,48 +1962,56 @@
       </section>
     </div>
 
-    <!-- ⚙️ settings -->
+    <!-- ⚙️ settings (made anew 2026-12-24, the owner: «شكلها سيء»): nothing folded away — a sample of what comes to the phone, each
+         alert a block that lights up, then short lists; what an alert means is said under the blocks once it's touched -->
     <div id="tab-set" class="tab">
-      <section>
-        <h2><span>التنبيهات</span></h2>
+      <section id="pushCard" class="pushcard">
+        <div class="note-eg" aria-hidden="true"><img src="remote-logo.webp" alt="" /><div><b>خلصت لعبتك تنزيل</b><small>تقدر تلعبها الحين</small></div><time>الحين</time></div>
+        <h3>خلّ البيسي يعلّم جوالك</h3>
+        <p id="pushHint" class="hint"></p>
         <button id="pushBtn" class="wide">فعّل التنبيهات</button>
-        <p id="pushHint" class="hint">يوصلك على جوالك: انثبّت المود، اللعبة خلصت تنزيل، تحديث للعبة عندك، لعبة صارت مجانية، نزل سعر لعبة، وتنبيهات البيسي اللي تختارها تحت.</p>
       </section>
-      <details class="grp" id="grpGames"><summary><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6l-.6 6.1A2.7 2.7 0 0 0 4.8 17.7c1 0 1.8-.6 2.2-1.4L8 14h8l1 2.3c.4.8 1.2 1.4 2.2 1.4a2.7 2.7 0 0 0 2.7-3l-.6-6.1A4 4 0 0 0 17.3 5Z"/></svg></i>تنبيهات الألعاب<small></small></summary><div class="in">
+      <p id="pushOk" class="pushok hidden"></p>
+
+      <h2 class="lab">نبّهني إذا<small id="alCount"></small></h2>
+      <div class="als" id="als">
         <div id="gameAlerts" class="hidden">
-          <div class="setrow"><div><b>تحديث للعبة عندك</b><small>أول ما تنزل ملاحظات تحديث لعبة على البيسي.</small></div><button id="upSw" class="sw" aria-label="تحديث للعبة عندك"></button></div>
-          <div class="setrow"><div><b>لعبة مجانية جديدة</b><small>أي لعبة تصير مجانية بإبك أو ستيم أو غيرها.</small></div><button id="freeSw" class="sw" aria-label="لعبة مجانية جديدة"></button></div>
-          <div class="setrow"><div><b>نزل سعر لعبة تتابعها</b><small id="priceHint">تختار الألعاب من «الألعاب ← أرخص سعر» بالبيسي.</small></div><button id="priceSw" class="sw" aria-label="نزل سعر لعبة تتابعها"></button></div>
+          <button id="upSw" class="al" type="button" aria-pressed="false" data-say="أول ما تنزل ملاحظات تحديث لعبة عندك على البيسي."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10.5 4 4 4-4"/><path d="M5 19h14"/></svg><span>لعبتي تحدّثت</span></button>
+          <button id="freeSw" class="al" type="button" aria-pressed="false" data-say="أي لعبة تصير مجانية بإبك أو ستيم أو غيرها."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="1.5"/><path d="M3 7.5h18V11H3zM12 7.5V20"/><path d="M12 7.5C9 7.5 7 6.5 7 5a2 2 0 0 1 3.6-1.2L12 7.500l1.400-3.700A2 2 0 0 1 17 5c0 1.500-2 2.500-5 2.500Z"/></svg><span>لعبة صارت مجانية</span></button>
+          <button id="priceSw" class="al" type="button" aria-pressed="false" data-say=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.200 13.200 20a2 2 0 0 1-2.800 0L4 13.600V4h9.600L20 10.400a2 2 0 0 1 0 2.800Z"/><path d="M8.500 8.500h.01"/></svg><span>نزل سعر لعبة</span></button>
         </div>
-      </div></details>
-      <details class="grp" id="grpPc"><summary><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i>تنبيهات البيسي<small></small></summary><div class="in">
-        <div class="setrow"><div><b>نبّهني إذا انفتح البيسي</b><small>إذا أحد فتح قفل البيسي يوصلك تنبيه.</small></div><button id="unlockSw" class="sw" aria-label="نبّهني إذا انفتح البيسي"></button></div>
-        <div class="setrow"><div><b>نبّهني إذا كرت الشاشة حرّ</b><small>إذا وصلت حرارته للرقم اللي تختاره (كروت إنفيديا).</small></div><button id="heatSw" class="sw" aria-label="نبّهني إذا كرت الشاشة حرّ"></button></div>
-        <div id="heatChips" class="chips" style="margin:0 4px 6px"><button class="chip" data-heat="80">80°</button><button class="chip" data-heat="85">85°</button><button class="chip" data-heat="90">90°</button></div>
-        <div class="setrow"><div><b>الرام امتلت</b><small>إذا ظلّت فوق 92%، ونقول لك وش ماكلها.</small></div><button id="ramSw" class="sw" aria-label="الرام امتلت"></button></div>
-        <div class="setrow"><div><b>الهارديسك قرّب يمتلي</b><small>إذا باقي أقل من 10 جيجا (أو أقل من 5%).</small></div><button id="diskSw" class="sw" aria-label="الهارديسك قرّب يمتلي"></button></div>
-        <div class="setrow"><div><b>الويندوز يبي إعادة تشغيل</b><small>بعد تحديثاته، عشان تعيد التشغيل لما تخلص لعب.</small></div><button id="restartSw" class="sw" aria-label="الويندوز يبي إعادة تشغيل"></button></div>
-        <div id="battRow" class="setrow hidden"><div><b>البطارية ضعفت</b><small>إذا وصلت 15% واللابتوب مو على الشاحن.</small></div><button id="battSw" class="sw" aria-label="البطارية ضعفت"></button></div>
-      </div></details>
-      <details class="grp hidden" id="limitBox"><summary><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3 2 6M22 6l-3-3"/></svg></i>وقت اللعب<small></small></summary><div class="in">
-        <div class="setrow top"><div><b>نبّهني إذا طوّلت باللعب</b><small>تنبيه على البيسي وجوالك، وبعدها كل ساعة.</small></div></div>
-        <div class="chips pad"><button class="chip" data-remind="0">لا</button><button class="chip" data-remind="60">ساعة</button><button class="chip" data-remind="120">ساعتين</button><button class="chip" data-remind="180">3 ساعات</button></div>
-        <div class="setrow"><div><b>سكّر الألعاب الساعة</b><small>اختار الوقت اللي تبيه. قبله بـ10 دقايق وبدقيقة يجيك تنبيه عشان تحفظ لعبتك.</small></div><button id="bedSw" class="sw" aria-label="سكّر الألعاب بوقت"></button></div>
-        <div class="timerow"><input id="bedTime" class="tpick" type="time" value="00:00" dir="ltr" aria-label="وقت تسكير الألعاب" /><span id="bedNote" class="muted"></span></div>
-        <button id="snoozeSet" class="wide ghost hidden">خلّني ألعب نص ساعة زيادة</button>
-      </div></details>
-      <details class="grp" id="grpFun"><summary><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></i>شكل التحدّي وأسبوعك</summary><div class="in">
-        <div class="setrow col"><div><b>شكل التحدّي</b><small>الشكل اللي تلعبه، ونفسه يلعبه ربعك</small></div><div class="seg" id="segRx"><button type="button" data-v="circle">دائرة</button><button type="button" data-v="blocks">خمس بلوكات</button></div></div>
-        <div class="setrow col"><div><b>أسبوعك</b><small>كيف ينعرض لك ملخص أسبوعك</small></div><div class="seg" id="segWk"><button type="button" data-v="story">قصص</button><button type="button" data-v="track">مستواك</button></div></div>
-      </div></details>
-      <details class="grp" id="grpPcs"><summary><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 18h6M9 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.5"/></svg></i>أجهزتك<small id="grpPcsN"></small></summary><div class="in">
-        <p class="hint" style="margin-top:0">البيسيات المربوطة بجوالك. تبدّل بينها من اسم البيسي فوق، أو من هنا.</p>
-        <button id="pcsOpen" class="wide ghost">بدّل البيسي أو أضف واحد</button>
-        <button id="byeBtn" class="wide ghost" style="margin-top:8px">افصل الجوال عن هالبيسي</button>
-      </div></details>
-      <details class="grp" id="homeHint"><summary><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></i>حطها على الشاشة الرئيسية</summary><div class="in">
-        <p class="hint" style="margin-top:0">تنفتح مثل تطبيق كامل بدون شريط المتصفح. بالآيفون: زر المشاركة (المربع والسهم) ← «إضافة إلى الشاشة الرئيسية». بالأندرويد: القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية».</p>
-      </div></details>
+        <button id="unlockSw" class="al" type="button" aria-pressed="false" data-say="إذا أحد فتح قفل البيسي يوصلك تنبيه."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 7.700-1.500"/></svg><span>البيسي انفتح</span></button>
+        <div class="al2"><button id="heatSw" class="al" type="button" aria-pressed="false" data-say="إذا وصلت حرارة كرت الشاشة للرقم اللي تختاره (كروت إنفيديا)."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.500V5a2 2 0 1 0-4 0v9.500a4 4 0 1 0 4 0Z"/><path d="M12 9v8"/></svg><span>الكرت حرّ</span></button>
+          <div id="heatChips" class="splitb" role="group" aria-label="عند أي حرارة"><button type="button" data-heat="80">80°</button><button type="button" data-heat="85">85°</button><button type="button" data-heat="90">90°</button></div></div>
+        <button id="ramSw" class="al" type="button" aria-pressed="false" data-say="إذا ظلّت الرام فوق 92%، ونقول لك وش ماكلها."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1.500"/><path d="M7 8v3M11 8v3M15 8v3M6 16v2.500M10 16v2.500M14 16v2.500M18 16v2.500"/></svg><span>الرام امتلت</span></button>
+        <button id="diskSw" class="al" type="button" aria-pressed="false" data-say="إذا باقي أقل من 10 جيجا (أو أقل من 5%)."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="11" r="3.500"/><path d="M8 17h.01M12 17h4"/></svg><span>الهارد يمتلي</span></button>
+        <button id="restartSw" class="al" type="button" aria-pressed="false" data-say="بعد تحديثات ويندوز، عشان تعيد التشغيل لما تخلص لعب."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800"/><path d="M20 3.500v4h-4"/></svg><span>ويندوز يبي إعادة تشغيل</span></button>
+        <div id="battRow" class="alb hidden"><button id="battSw" class="al" type="button" aria-pressed="false" data-say="إذا وصلت البطارية 15% واللابتوب مو على الشاحن."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="15" height="9" rx="2"/><path d="M21 11v3M7 11v3"/></svg><span>البطارية ضعفت</span></button></div>
+      </div>
+      <p id="alSay" class="hint alsay" aria-live="polite">اضغط اللي تبيه يوصلك، واضغطه مرة ثانية عشان يوقف.</p>
+
+      <div id="limitBox" class="hidden">
+        <h2 class="lab">وقت اللعب</h2>
+        <section class="list">
+          <div class="setrow col"><div><b>ذكّرني أرتاح إذا لعبت</b><small>تنبيه على البيسي وجوالك، وبعدها كل ساعة.</small></div><div class="splitb" role="group" aria-label="ذكّرني أرتاح إذا لعبت"><button type="button" data-remind="60">ساعة</button><button type="button" data-remind="120">ساعتين</button><button type="button" data-remind="180">3 ساعات</button><button type="button" data-remind="0">لا تذكّرني</button></div></div>
+          <div class="setrow"><div><b>سكّر الألعاب بوقت معيّن</b><small id="bedNote"></small></div><button id="bedSw" class="sw" aria-label="سكّر الألعاب بوقت معيّن"></button></div>
+          <div id="bedRow" class="setrow hidden"><div><b>الساعة</b><small>نعلّمك قبلها بـ10 دقايق.</small></div><input id="bedTime" class="tpick" type="time" value="00:00" dir="ltr" aria-label="وقت تسكير الألعاب" /></div>
+          <button id="snoozeSet" class="wide ghost hidden">خلّني ألعب نص ساعة زيادة</button>
+        </section>
+      </div>
+
+      <h2 class="lab">على ذوقك</h2>
+      <section class="list">
+        <div class="setrow"><div><b>شكل التحدّي</b></div><div class="splitb" id="segRx" role="group" aria-label="شكل التحدّي"><button type="button" data-v="circle">دائرة</button><button type="button" data-v="blocks">بلوكات</button></div></div>
+        <div class="setrow"><div><b>شكل أسبوعك</b></div><div class="splitb" id="segWk" role="group" aria-label="شكل أسبوعك"><button type="button" data-v="story">قصص</button><button type="button" data-v="track">مستواك</button></div></div>
+      </section>
+
+      <h2 class="lab">جوالك والبيسي</h2>
+      <section class="list">
+        <button id="pcsOpen" class="setl" type="button"><b>بدّل البيسي أو أضف واحد</b><small id="grpPcsN"></small></button>
+        <details id="homeHint"><summary class="setl"><b>حطها على شاشة جوالك</b></summary><ol id="homeSteps"></ol></details>
+        <button id="byeBtn" class="setl bye" type="button"><b>افصل جوالي عن هالبيسي</b></button>
+      </section>
     </div>
   </div>
 </div>
@@ -1874,6 +2021,11 @@
   <div id="filesFind" class="hidden" style="margin:0 0 10px"><input id="filesQ" class="search" type="search" enterkeyhint="search" placeholder="اكتب جزء من اسم الملف…" dir="auto" autocomplete="off" /></div>
   <div id="filesCrumbs" class="crumbs"></div>
   <div id="filesList" class="alist"><p class="muted">نجيب الملفات…</p></div>
+</div></div>
+<div id="playSheet" class="sheet tall hidden" role="dialog" aria-labelledby="playTitle"><div class="in">
+  <div class="sheethead"><button id="playBack" class="back hidden" aria-label="رجوع">→</button><h3 id="playTitle" style="flex:1"></h3><button id="playClose" class="x" aria-label="سكّر">×</button></div>
+  <div id="playTop"></div>
+  <div id="playBody" class="scroll"></div>
 </div></div>
 <div id="deckSheet" class="sheet tall hidden"><div class="in">
   <div class="sheethead"><button id="deckBack" class="back hidden" aria-label="رجوع">→</button><h3 id="deckTitle" style="flex:1">أزرارك</h3><button id="deckClose" class="x" aria-label="سكّر">×</button></div>
@@ -2070,6 +2222,7 @@ function num(n, [one, two, few, many]) {
   return `${n} ${n >= 3 && r >= 3 && r <= 10 ? few : many}`;
 }
 const W = {
+  mod: ["مود واحد", "مودين", "مودات", "مود"],
   game: ["لعبة وحدة", "لعبتين", "ألعاب", "لعبة"],
   hour: ["ساعة", "ساعتين", "ساعات", "ساعة"],
   min: ["دقيقة", "دقيقتين", "دقايق", "دقيقة"],
@@ -2487,7 +2640,7 @@ const loadJsQR = () =>
     : new Promise((resolve, reject) => {
         const sc = document.createElement("script");
         // our own copy (jsQR 1.4.0, Apache-2.0, jsqr-LICENSE.txt next to it): nothing from another site runs on this page
-        sc.src = "jsqr.js?v=e174bd3ed8";
+        sc.src = "jsqr.js?v=3fd557a3d0";
         sc.onload = () => resolve(window.jsQR);
         sc.onerror = reject;
         document.head.appendChild(sc);
@@ -3195,6 +3348,10 @@ const ERR = {
   SB_OFF: "الساوند بورد طافي بالبيسي. افتحه هناك واضغط «استخدم الساوند بورد».",
   SB_MISSING: "الساوند بورد مو موجود بنسخة NUKE GG اللي بالبيسي. حدّثه.",
   SB_NO_SOUND: "هالصوت انشال من الساوند بورد. جبنا لك الأصوات من جديد.",
+  HUD_OFF: "«فوق اللعبة» طافية بالبيسي. شغّلها أول.",
+  ARCHIVE_MISSING: "ملف المود مو محفوظ بالبيسي. ثبّته من جديد من هناك.",
+  ARABIC_RERUN: "هالتعريب ينشغل من البيسي نفسه.",
+  GAME_GONE: "مجلد اللعبة مو موجود بالبيسي.",
   AC_UNKNOWN: "هالضاغط انحذف من البيسي.",
   AC_NO_STEPS: "الماكرو فاضي. ضيف له خطوات من البيسي.",
   AC_NO_INPUT: "ويندوز ما سمح للبيسي يضغط. أعد تشغيل NUKE GG.",
@@ -3337,24 +3494,32 @@ document.querySelectorAll(".tab").forEach((tabEl) => {
   tabEl.querySelectorAll(":scope > [data-cat]").forEach((el) => new MutationObserver(() => catEmpty(tabEl)).observe(el, { attributes: true, attributeFilter: ["class"] }));
 });
 
-// ---- settings groups: how many are on, and a group with nothing in it stays out ----
-// one word (owner's pick B, 2026-10-25): «شغّال» (all on) / «بعضها» (some) / «مطفي» (none)
-const onOf = (on, all) => (!on ? "مطفي" : on === all ? "شغّال" : "بعضها");
+// ---- the settings page: how many alerts are on, what the touched one means, the PCs this phone has ----
 function syncGroups() {
-  for (const g of document.querySelectorAll("#tab-set details.grp")) {
-    const sws = [...g.querySelectorAll(".sw")].filter((x) => !x.closest(".hidden"));
-    const small = g.querySelector("summary small");
-    if (small && sws.length) {
-      const on = sws.filter((x) => x.classList.contains("on")).length;
-      small.textContent = onOf(on, sws.length);
-      small.classList.toggle("on", on > 0);
-    }
-    if (g.id === "grpGames") g.classList.toggle("hidden", $("gameAlerts").classList.contains("hidden"));
-  }
+  const all = [...document.querySelectorAll("#als .al")].filter((x) => !x.closest(".hidden"));
+  const on = all.filter((x) => x.classList.contains("on")).length;
+  all.forEach((x) => x.setAttribute("aria-pressed", String(x.classList.contains("on"))));
+  $("alCount").textContent = !on ? "كلها مطفية" : on === all.length ? "كلها شغّالة" : `${on} من ${all.length} شغّالة`;
+  document.querySelectorAll("#tab-set .splitb button").forEach((x) => x.setAttribute("aria-pressed", String(x.classList.contains("on"))));
   const n = typeof pcs === "function" ? pcs().length : 0;
-  if ($("grpPcsN")) $("grpPcsN").textContent = n ? num(n, W.device) : "";
+  $("grpPcsN").textContent = n > 1 ? num(n, W.device) : "";
 }
-document.getElementById("tab-set").addEventListener("click", () => setTimeout(syncGroups, 400));
+// (the switches are painted from many places — the PC's answer, a change made on the PC: watched instead of asked for)
+{
+  let due = 0;
+  new MutationObserver(() => {
+    if (due) return;
+    due = requestAnimationFrame(() => ((due = 0), syncGroups()));
+  }).observe(document.getElementById("tab-set"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+}
+$("als").addEventListener("click", (e) => {
+  const say = e.target.closest(".al")?.dataset.say;
+  if (say) $("alSay").textContent = say;
+});
+$("homeSteps").innerHTML = (isIos
+  ? ["اضغط زر المشاركة تحت (مربع وسهم)", "اختار «إضافة إلى الشاشة الرئيسية»", "افتحها من شاشتك مثل أي تطبيق"]
+  : ["افتح قائمة المتصفح (⋮)", "اختار «إضافة إلى الشاشة الرئيسية»", "افتحها من شاشتك مثل أي تطبيق"]
+).map((x) => `<li>${x}</li>`).join("");
 // a setting's whole row flips its switch (the switch alone was 46×28: hard to hit), everywhere — the settings, the camera's
 // sheet, «وأنا جاي»'s steps, «راقب البيسي»; a row with other buttons in it is left to them
 document.addEventListener("click", (e) => {
@@ -3382,7 +3547,7 @@ document.querySelectorAll("nav [data-tab]").forEach((b) =>
   }),
 );
 function refresh() {
-  if (tab === "games") return Promise.all([loadGames(), loadShots(), loadLimit(), loadSteam(), loadFriends()]);
+  if (tab === "games") return Promise.all([loadGames(), loadModSum(), loadShots(), loadLimit(), loadSteam(), loadFriends()]);
   if (tab === "pc") return Promise.all([loadVol(), loadAppVol(), loadApps(), loadRunning(), loadSound(), loadScreen(), loadBt(), loadDeck(), loadComing(), loadGuard(), loadClicker()]);
   if (tab === "stat") return Promise.all([loadBill(), loadStatus(), loadHeavy(), loadDrives(), loadSpecs(), loadPriv(), loadSpeed(), loadServers(true)]);
   if (tab === "set") return Promise.all([loadAlerts(), loadLimit(), loadStatus()]);
@@ -4296,7 +4461,7 @@ function paintAlerts(a) {
   $("freeSw").classList.toggle("on", Boolean(a.free));
   $("priceSw").classList.toggle("on", Boolean(a.prices));
   const n = a.watched || 0;
-  $("priceHint").textContent = n ? `تتابع ${num(n, W.game)}. تزيدها من «الألعاب ← أرخص سعر» بالبيسي.` : "تختار الألعاب من «الألعاب ← أرخص سعر» بالبيسي.";
+  $("priceSw").dataset.say = n ? `تتابع ${num(n, W.game)}. تزيدها من «الألعاب ← أرخص سعر» بالبيسي.` : "تختار الألعاب من «الألعاب ← أرخص سعر» بالبيسي.";
 }
 async function loadAlerts() {
   const r = await cmd("alerts.get");
@@ -4360,7 +4525,8 @@ function paintLimit(l) {
   $("bedSw").classList.toggle("on", Boolean(limit.bedtime));
   if (limit.bedtime && document.activeElement !== $("bedTime")) $("bedTime").value = limit.bedtime;
   $("bedTime").disabled = !limit.bedtime;
-  $("bedNote").textContent = !limit.bedtime ? "مطفي: الألعاب ما تتسكّر لحالها." : limit.day === true ? "كل يوم بهالوقت، ولمدة 4 ساعات." : "كل يوم بهالوقت، لين 6 الصبح.";
+  $("bedRow").classList.toggle("hidden", !limit.bedtime);
+  $("bedNote").textContent = !limit.bedtime ? "تتسكّر لحالها بالوقت اللي تختاره." : limit.day === true ? "كل يوم بهالوقت، ولمدة 4 ساعات." : "كل يوم بهالوقت، لين 6 الصبح.";
   $("snoozeSet").classList.toggle("hidden", !(limit.bedtime && nearBed()));
   paintNow();
 }
@@ -4463,7 +4629,10 @@ function paintNow() {
   // the stage: the cover you tapped, else the game running now, else the last one you played
   const g = games.find((x) => x.key === stagePick) ?? games.find((x) => x.key === runningKey) ?? [...games].filter((x) => x.last).sort((a, b) => b.last - a.last)[0] ?? games[0];
   $("nowCard").classList.toggle("hidden", !g);
+  $("playRow").classList.toggle("hidden", !g);
   if (!g) return;
+  $("nowCard").dataset.key = g.key;
+  paintModSum();
   const on = g.key === runningKey;
   const wide = steamPic(g, "capsule_616x353.jpg") ?? g.image ?? "";
   const img = $("nowImg");
@@ -4561,6 +4730,411 @@ async function gameTap(e) {
 $("games").addEventListener("click", gameTap);
 $("nowAct").addEventListener("click", gameTap);
 $("nowClose").addEventListener("click", () => closeGame(runningKey, $("nowClose")));
+
+// ---- while you play (2026-12-24): the game's mods, «فوق اللعبة» and the crosshair, in one sheet (PC side: remote/ongame.cjs) ----
+let play3 = null; // the part open: "mods" | "hud" | "xh"
+let play3Poll = 0;
+const upTo = (n, max) => Math.max(0, Math.min(max, n));
+const picBg = (key) => {
+  const g = games.find((x) => x.key === key) ?? games.find((x) => x.key === $("nowCard").dataset.key);
+  const of = (x) => (x ? (steamPic(x, "library_hero.jpg") ?? x.image ?? "") : "");
+  // (a game with no picture: another of your games, so there's something to see the mark on)
+  const u = of(g) || of(games.find((x) => steamPic(x, "x")));
+  return /^https:\/\//.test(u) ? `background-image:url('${u.replace(/['"()\\\s]/g, encodeURIComponent)}')` : "";
+};
+const emptyBox = (svg, title, text, btn = "") => `<div class="plempty">${SI(svg)}<b>${title}</b><p class="hint">${text}</p>${btn}</div>`;
+function openPlay(what, domain = null) {
+  play3 = what;
+  $("playBack").classList.add("hidden");
+  $("playTop").innerHTML = "";
+  $("playBody").innerHTML = '<p class="muted">نجيبها من البيسي…</p>';
+  $("playBody").scrollTop = 0;
+  $("playTitle").textContent = { mods: "المودات", hud: "فوق اللعبة", xh: "علامة التصويب" }[what];
+  overlayOpen($("playSheet"), (fromBack) => (fromBack && !$("playBack").classList.contains("hidden") ? (loadModGames(), false) : closePlay(fromBack)));
+  clearInterval(play3Poll);
+  if (what === "mods") return domain ? loadMods(domain) : loadModGames();
+  if (what === "hud") {
+    hudTab = "timers";
+    hudPage = null;
+    void loadHud(true);
+    // (a key pressed on the PC changes it too: looked at again while it's open)
+    play3Poll = setInterval(() => !document.hidden && loadHud(), 4000);
+  } else {
+    void loadXh();
+  }
+}
+function closePlay(fromBack = false) {
+  play3 = null;
+  clearInterval(play3Poll);
+  clearInterval(hudTick);
+  // (the keyboard still up over the sheet: put away with it)
+  document.activeElement?.blur?.();
+  overlayDone($("playSheet"), fromBack);
+}
+$("playClose").addEventListener("click", () => closePlay());
+$("playBack").addEventListener("click", () => (buzz(8), loadModGames()));
+$("playSheet").addEventListener("click", (e) => e.target === $("playSheet") && closePlay());
+$("playRow").addEventListener("click", (e) => {
+  const what = e.target.closest("[data-play3]")?.dataset.play3;
+  if (!what) return;
+  buzz(8);
+  const g = games.find((x) => x.key === $("nowCard").dataset.key);
+  openPlay(what, what === "mods" && g?.domain && modGames.some((m) => m.domain === g.domain) ? g.domain : null);
+});
+const playFail = (r) => ($("playTop").innerHTML = "", ($("playBody").innerHTML = `<p class="muted">${esc((r.error === "CODE_NEEDED" && r.text) || ERR[r.error] || r.text || ERR.REMOTE_FAILED)}</p>`));
+/** One small choice as the split bar. */
+const bar = (name, opts, on, label) => `<div class="splitb" role="group" aria-label="${label}">${opts.map(([v, t]) => `<button type="button" data-${name}="${v}" class="${v === on ? "on" : ""}" aria-pressed="${v === on}">${t}</button>`).join("")}</div>`;
+const swRow = (id, title, small, on) => `<div class="setrow"><div><b>${title}</b>${small ? `<small>${small}</small>` : ""}</div><button type="button" id="${id}" class="sw${on ? " on" : ""}" role="switch" aria-checked="${on}" aria-label="${title}"></button></div>`;
+
+// ── a game's mods ──
+let modGames = [], mods = null;
+const modWord = (g) => (g.on === g.count ? num(g.count, W.mod) : g.on ? `شغّال ${g.on} من ${g.count}` : `${num(g.count, W.mod)}، كلها طافية`);
+async function loadModSum() {
+  const r = await cmd("md.games");
+  if (r.ok) modGames = r.data ?? [];
+  paintModSum();
+}
+function paintModSum() {
+  const g = games.find((x) => x.key === $("nowCard").dataset.key);
+  const m = modGames.find((x) => x.domain === g?.domain);
+  $("mdSum").textContent = m ? modWord(m) : "شغّلها وطفّها";
+}
+async function loadModGames() {
+  mods = null;
+  $("playBack").classList.add("hidden");
+  $("playTitle").textContent = "المودات";
+  $("playTop").innerHTML = "";
+  const r = await cmd("md.games");
+  if (play3 !== "mods" || mods) return;
+  if (!r.ok) return playFail(r);
+  modGames = r.data ?? [];
+  paintModSum();
+  $("playBody").innerHTML = modGames.length
+    ? modGames
+        .map((g) => {
+          const pic = games.find((x) => x.domain === g.domain)?.image;
+          return `<button class="mdrow mdgame" data-mdg="${esc(g.domain)}"><span class="mp">${pic ? `<img src="${esc(pic)}" alt="" loading="lazy" />` : esc(initials(g.name))}</span><div><b dir="auto">${esc(g.name)}</b><small>${modWord(g)}</small></div></button>`;
+        })
+        .join("")
+    : emptyBox('<path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>', "ما عندك مودات للحين", "ثبّت مود من البيسي، ويطلع هنا تشغّله وتطفّيه.");
+}
+async function loadMods(domain) {
+  $("playBody").innerHTML = '<p class="muted">نجيب مودات اللعبة…</p>';
+  $("playTop").innerHTML = "";
+  mods = { domain };
+  const r = await cmd("md.list", { domain });
+  if (play3 !== "mods" || mods?.domain !== domain) return;
+  if (!r.ok) return playFail(r);
+  paintMods(r.data);
+}
+let modQ = "";
+function paintMods(d, keepQ = false) {
+  mods = d;
+  if (!keepQ) modQ = "";
+  $("playBack").classList.toggle("hidden", modGames.length < 2);
+  $("playTitle").textContent = d.name;
+  const run = d.running ? `<div class="plsay"><span>اللعبة مفتوحة. سكّرها أول عشان تغيّر موداتها.</span><button id="mdClose">سكّرها</button></div>` : "";
+  $("playTop").innerHTML = run + (d.mods.length > 9 ? `<input id="mdQ" class="search" type="search" placeholder="ابحث بموداتك…" dir="auto" autocomplete="off" value="${esc(modQ)}" />` : "");
+  paintModRows();
+}
+function paintModRows() {
+  const q = modQ.trim().toLowerCase();
+  const list = mods.mods.filter((m) => !q || m.name.toLowerCase().includes(q));
+  $("playBody").innerHTML = list.length
+    ? list
+        .map((m) => `<div class="mdrow${m.on ? "" : " off"}"><span class="mp">${m.pic ? `<img src="${esc(m.pic)}" alt="" loading="lazy" />` : esc(initials(m.name))}</span><div><b dir="auto">${esc(m.name)}</b><small class="${m.on ? m.light ?? "" : ""}">${m.on ? esc(m.word ?? (m.ar ? "تعريب" : "شغّال")) : "طافي"}</small></div><button type="button" class="sw${m.on ? " on" : ""}" role="switch" aria-checked="${m.on}" aria-label="${esc(m.name)}" data-md="${esc(m.key)}"></button></div>`)
+        .join("")
+    : `<p class="muted">${q ? "ما فيه مود بهالاسم" : "ما بقى مودات لهاللعبة"}</p>`;
+}
+async function flipMod(b) {
+  const m = mods?.mods?.find((x) => x.key === b.dataset.md);
+  if (!m) return;
+  buzz(12);
+  const domain = mods.domain;
+  b.classList.toggle("on", !m.on);
+  b.classList.add("wait");
+  // (turning a big one on puts its files back: it may take a while)
+  const r = await cmd("md.set", { domain, key: m.key, on: !m.on }, 180e3);
+  if (r.ok) toast(m.on ? `طفّينا «${m.name}»` : `شغّلنا «${m.name}» ✓`);
+  else fail(r);
+  void loadModSum();
+  if (play3 !== "mods" || mods?.domain !== domain) return;
+  if (r.ok) return paintMods(r.data, true);
+  b.classList.remove("wait");
+  if (r.error === "GAME_RUNNING" || r.error === "REMOTE_GONE") return loadMods(domain);
+  b.classList.toggle("on", m.on);
+}
+
+// ── «فوق اللعبة» ──
+let hud = null, hudTab = "timers", hudPage = null, hudOff = 0, hudTick = 0, hudDraft = null; // hudDraft = words written and not sent yet { page, text }
+const HUD_ITEMS = [["fps", "الفريمات"], ["low1", "أسوأ لحظة"], ["gpuTemp", "حرارة الكرت"], ["gpuUse", "استخدام الكرت"], ["vram", "ذاكرة الكرت"], ["cpuUse", "المعالج"], ["ram", "الرامات"], ["ping", "البنق"], ["clock", "الساعة"], ["frameTime", "وقت الفريم"], ["low01", "أسوأ لحظة جداً"], ["gpuClock", "سرعة الكرت"], ["memClock", "سرعة ذاكرته"], ["fan", "مروحة الكرت"], ["power", "كهرباء الكرت"], ["cpuClock", "سرعة المعالج"]];
+const HUD_COLORS = [["#ffffff", "أبيض"], ["#00ff66", "أخضر"], ["#ffe600", "أصفر"], ["#00e5ff", "سماوي"], ["#ff8a1f", "برتقالي"], ["#ff4df0", "وردي"]];
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+async function loadHud(first = false) {
+  const r = await cmd("hud.get");
+  if (play3 !== "hud") return;
+  if (!r.ok) return first ? playFail(r) : undefined;
+  setHud(r.data);
+}
+function setHud(d) {
+  const was = hud;
+  hud = d;
+  hudOff = d.now - Date.now(); // (this phone's clock may be off from the PC's)
+  // nothing drawn again while a note is being written, or when nothing changed
+  const sig = (x) => x && JSON.stringify({ ...x, now: 0, running: x.running.map((t) => [t.id, t.startAt, t.endsAt, t.stoppedAt]) });
+  if (sig(was) === sig(d) && $("playTop").childElementCount) return;
+  if (hudTab === "notes" && was?.on === d.on && $("hudNote") && (hudDraft || document.activeElement?.id === "hudNote")) return paintNoteBtns();
+  paintHud();
+}
+async function setHudTo(action, args, b) {
+  const done = b ? working(b, "") : null;
+  const r = await cmd(action, args);
+  done?.();
+  if (!r.ok) return fail(r), false;
+  if (play3 === "hud") setHud(r.data), paintHud();
+  return true;
+}
+function paintHud() {
+  clearInterval(hudTick);
+  if (!hud.on) {
+    $("playTop").innerHTML = "";
+    $("playBody").innerHTML = emptyBox('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>', "«فوق اللعبة» طافية بالبيسي", "شغّلها، ويطلع المؤقت والملاحظة والفريمات فوق لعبتك.", '<button id="hudOn" class="wide">شغّلها</button>');
+    return;
+  }
+  const where = hud.covered ? "اللعبة ماخذة الشاشة كاملة. تطلع على شاشتك الثانية، أو خلّ اللعبة «نافذة بدون إطار»." : hud.hidden ? "" : hud.playing ? "" : "تطلع أول ما تفتح لعبة.";
+  $("playTop").innerHTML =
+    (hud.hidden ? '<div class="plsay"><span>كل شي مخفي الحين.</span><button data-hide="0">طلّعه</button></div>' : where ? `<p class="hint" style="margin:0 2px 10px">${where}</p>` : "") +
+    bar("ht", [["timers", "المؤقتات"], ["notes", "الملاحظة"], ["stats", "العداد"]], hudTab, "وش تبي تغيّر");
+  $("playBody").innerHTML = hudTab === "timers" ? hudTimers() : hudTab === "notes" ? hudNotes() : hudStats();
+  if (hudTab === "timers" && hud.running.length) {
+    tickTimers();
+    hudTick = setInterval(tickTimers, 250);
+  }
+  if (hudTab === "notes") paintNoteBtns();
+}
+function hudTimers() {
+  const own = hud.timers.list;
+  const run = hud.running.map((t) => `<div class="tmr" style="--c:${esc(t.color)}" data-tmr="${esc(t.id)}"><i></i><span dir="auto">${esc(t.name || "مؤقت")}</span><b></b><button data-stop="${esc(t.id)}" aria-label="وقّفه">${XICON}</button></div>`).join("");
+  return `${run ? `<h4>شغّال الحين</h4>${run}` : ""}<h4>ابدأ مؤقت</h4><div class="tmgo">${[1, 3, 5, 10, 15, 30].map((m) => `<button data-quick="${m * 60}"><b>${m}</b>${m === 1 || m > 10 ? "دقيقة" : "دقايق"}</button>`).join("")}</div>${
+    own.length ? `<h4>مؤقتاتك</h4><div class="tmgo own">${own.map((t) => `<button data-timer="${esc(t.id)}" style="--c:${esc(t.color)}"><b>${t.mode === "up" ? "0:00" : mmss(t.secs)}</b><span dir="auto">${esc(t.name || (t.mode === "up" ? "ساعة إيقاف" : "مؤقت"))}</span></button>`).join("")}</div>` : ""
+  }<p class="hint" style="margin-top:14px">تطلع فوق لعبتك أول ما تضغط، وتصفّر إذا خلصت.</p>`;
+}
+function tickTimers() {
+  const now = Date.now() + hudOff;
+  for (const t of hud.running) {
+    const el = document.querySelector(`#playBody [data-tmr="${CSS.escape(t.id)}"]`);
+    if (!el) continue;
+    const up = t.mode === "up";
+    let left = up ? ((t.stoppedAt || now) - t.startAt) / 1000 : (t.endsAt - now) / 1000;
+    // (one that starts over by itself: round again)
+    if (!up && t.repeat && left < 0) left = t.secs + (left % t.secs);
+    el.querySelector("b").textContent = !up && left <= 0 ? "خلص" : mmss(up ? Math.max(0, left) : Math.ceil(left));
+    el.querySelector("i").style.setProperty("--w", up ? "100%" : `${upTo((left / t.secs) * 100, 100)}%`);
+    if (!up && left < -3) {
+      clearInterval(hudTick);
+      void loadHud();
+      return;
+    }
+  }
+}
+function hudNotes() {
+  const pages = hud.notes.pages;
+  hudPage = upTo(hudPage ?? hud.notes.page, pages.length - 1);
+  return `${pages.length > 1 ? bar("page", pages.map((_, i) => [i, `صفحة ${i + 1}`]), hudPage, "الصفحة") : ""}<textarea id="hudNote" class="search" maxlength="1200" dir="auto" placeholder="اكتب أي شي تبي تشوفه وأنت تلعب: كود، خطة، مهمة…">${esc(hudDraft?.page === hudPage ? hudDraft.text : (pages[hudPage] ?? ""))}</textarea><button id="noteUp" class="wide"></button><button id="noteDown" class="wide ghost" style="margin-top:8px">اخفها من فوق اللعبة</button><p class="hint" style="margin-top:12px">${hud.game ? `تنحفظ لـ<bdi>${esc(hud.game.name)}</bdi> وترجع لك كل ما لعبتها.` : "تنحفظ بالبيسي، وتطلع مع أي لعبة."}</p>`;
+}
+function paintNoteBtns() {
+  if (!$("noteUp")) return;
+  $("noteUp").textContent = hud.notes.shown ? "حدّثها فوق اللعبة" : "طلّعها فوق اللعبة";
+  $("noteDown").classList.toggle("hidden", !hud.notes.shown);
+}
+function hudStats() {
+  const s = hud.stats;
+  const words = s.text === "en" ? "FPS 144" : "144 فريم";
+  return `${swRow("hudStats", "عداد الفريمات", "", s.on)}<div class="plpic" style="${picBg(hud.game?.key)}">${[["tl", "فوق يسار"], ["tc", "فوق بالنص"], ["tr", "فوق يمين"], ["bl", "تحت يسار"], ["bc", "تحت بالنص"], ["br", "تحت يمين"]].map(([c, t]) => `<button data-corner="${c}" aria-label="${t}" class="${c === s.corner ? "on" : ""}">${c === s.corner ? `<span dir="rtl" style="--c:${esc(s.color)}">${words}</span>` : ""}</button>`).join("")}</div>${bar("size", [["s", "صغير"], ["m", "وسط"], ["l", "كبير"]], s.size, "الحجم")}${bar("layout", [["line", "سطر واحد"], ["table", "جدول مرتب"]], s.layout, "الشكل")}<div class="dots" role="group" aria-label="اللون">${HUD_COLORS.map(([c, t]) => `<button data-hcolor="${c}" style="--c:${c}" aria-label="${t}" class="${c === s.color ? "on" : ""}"></button>`).join("")}</div><h4>وش يبيّن</h4><div class="plchips">${HUD_ITEMS.map(([k, t]) => `<button data-item="${k}" class="${s.items.includes(k) ? "on" : ""}" aria-pressed="${s.items.includes(k)}">${t}</button>`).join("")}</div>`;
+}
+
+// ── the crosshair ──
+let xh = null, xhGroup = null, xhSeq = 0, xhTimer = 0, xhLast = 0, xhWait = null;
+const xhReady = new Map(); // group → its marks (kept while the page is open: they never change)
+const XH_GROUPS = [["pro", "احترافية"], ["games", "ستايل ألعاب"], ["scope", "مناظير"], ["fun", "ممتعة"], ["funny", "مضحكة"], ["mine", "علاماتك"]];
+const XH_COLORS = [["#00ff66", "أخضر"], ["#ff2d55", "أحمر"], ["#00e5ff", "سماوي"], ["#ffe600", "أصفر"], ["#ffffff", "أبيض"], ["#ff4df0", "وردي"], ["#ff8a1f", "برتقالي"], ["#a6ff00", "ليموني"], ["#8b5cff", "بنفسجي"], ["#ff0000", "أحمر فاتح"]];
+const XH_GAP = ["cross", "crossdot", "t", "x", "circlecross", "reticle", "mildot", "arrows", "y", "plusring", "brackets", "corners"];
+const svgSrc = (svg) => `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+async function loadXh() {
+  const r = await cmd("xh.get");
+  if (play3 !== "xh") return;
+  if (!r.ok) return playFail(r);
+  xh = r.data;
+  xhGroup ??= "pro";
+  $("playTop").innerHTML = `<div class="xhview" style="${picBg(runningKey)}"><img alt="علامتك" /></div>${swRow("xhOn", "العلامة فوق اللعبة", "<span id='xhSay'></span>", xh.on)}`;
+  const sl = (k, t, min, max) => `<div class="plsl vol" data-slrow="${k}"><span>${t}</span><input type="range" data-xsl="${k}" min="${min}" max="${max}" aria-label="${t}" /><b></b></div>`;
+  $("playBody").innerHTML = `<div class="xhscroll" role="group" aria-label="العلامات الجاهزة">${XH_GROUPS.map(([k, t]) => `<button data-xg="${k}">${t}</button>`).join("")}</div><div id="xhGrid" class="xhgrid"></div><h4>اللون</h4><div class="dots" id="xhDots" style="--n:5">${XH_COLORS.map(([c, t]) => `<button data-xc="${c}" style="--c:${c}" aria-label="${t}"></button>`).join("")}</div><h4>المقاس</h4>${sl("size", "الحجم", 4, 60)}${sl("thick", "السماكة", 1, 6)}${sl("gap", "الفراغ", 0, 16)}${sl("opacity", "الوضوح", 30, 100)}${swRow("xhLine", "إطار غامق حولها", "عشان تبين بالأماكن الفاتحة", xh.outline)}`;
+  paintXh(true);
+  void loadXhGroup(xhGroup);
+}
+function paintXh(sliders = false) {
+  const view = document.querySelector("#playTop .xhview");
+  if (!view) return;
+  view.querySelector("img").src = svgSrc(xh.svg);
+  view.classList.toggle("off", !xh.on || !xh.shown);
+  $("xhOn").classList.toggle("on", xh.on && xh.shown);
+  $("xhOn").setAttribute("aria-checked", String(xh.on && xh.shown));
+  $("xhSay").textContent = xh.game ? `تغيّر علامة ${xh.game} بس` : xh.on && xh.shown ? "أي تغيير هنا يبين باللعبة على طول" : "طافية الحين";
+  $("xhLine").classList.toggle("on", xh.outline);
+  $("xhLine").setAttribute("aria-checked", String(xh.outline));
+  for (const b of $("xhDots").children) b.classList.toggle("on", b.dataset.xc === xh.color);
+  for (const row of document.querySelectorAll("#playBody [data-slrow]")) {
+    const k = row.dataset.slrow;
+    row.classList.toggle("hidden", (k === "gap" && !XH_GAP.includes(xh.shape)) || (k === "thick" && xh.shape === "img"));
+    if (sliders) slShow(row.querySelector("input"), xh[k]);
+  }
+  markXh();
+}
+function slShow(el, v) {
+  el.value = v;
+  el.style.setProperty("--p", `${((v - el.min) / (el.max - el.min)) * 100}%`);
+  el.nextElementSibling.textContent = el.dataset.xsl === "opacity" ? `${v}%` : v;
+}
+const sameLook = (a) => ["shape", "color", "size", "thick", "gap"].every((k) => a[k] === xh[k]);
+function markXh() {
+  for (const b of document.querySelectorAll("#playBody [data-xg]")) b.classList.toggle("on", b.dataset.xg === xhGroup);
+  for (const b of $("xhGrid")?.children ?? []) if (b.dataset.xr || b.dataset.xm) b.classList.toggle("on", b.dataset.xm ? xh.shape === "img" && xh.img === b.dataset.xm : sameLook(xhReady.get(xhGroup)?.find((x) => x.id === b.dataset.xr)?.look ?? {}));
+}
+async function loadXhGroup(group) {
+  xhGroup = group;
+  markXh();
+  const grid = $("xhGrid");
+  if (group === "mine") {
+    grid.innerHTML = '<p class="muted">نجيب علاماتك…</p>';
+    const r = await cmd("xh.mine");
+    if (play3 !== "xh" || xhGroup !== group) return;
+    const ids = r.ok ? r.data ?? [] : [];
+    grid.innerHTML = ids.length ? ids.map((id) => `<button class="own" data-xm="${esc(id)}" aria-label="علامتك"></button>`).join("") : '<p class="muted">ارفع صورة من صفحة «علامة التصويب» بالبيسي وتطلع هنا.</p>';
+    markXh();
+    for (const id of ids) {
+      if (!xhReady.has(`pic:${id}`)) {
+        const p = await cmd("xh.pic", { id });
+        if (p.ok && p.data) xhReady.set(`pic:${id}`, p.data);
+      }
+      const b = grid.querySelector(`[data-xm="${CSS.escape(id)}"]`);
+      const src = xhReady.get(`pic:${id}`);
+      if (b && src && /^data:image\/png;base64,/.test(src)) b.innerHTML = `<img src="${esc(src)}" alt="" />`;
+    }
+    return;
+  }
+  if (!xhReady.has(group)) {
+    grid.innerHTML = '<p class="muted">نجيب العلامات…</p>';
+    const r = await cmd("xh.ready", { group });
+    if (!r.ok) return play3 === "xh" && xhGroup === group ? (grid.innerHTML = '<p class="muted">ما وصلت العلامات. جرّب مرة ثانية.</p>') : undefined;
+    xhReady.set(group, r.data ?? []);
+  }
+  if (play3 !== "xh" || xhGroup !== group) return;
+  grid.innerHTML = xhReady.get(group).map((x) => `<button data-xr="${esc(x.id)}" aria-label="علامة جاهزة"><img src="${svgSrc(x.svg)}" alt="" /></button>`).join("");
+  markXh();
+}
+// one ask at a time while a slider moves, the last value always sent
+async function sendXh(patch, sliders = false) {
+  Object.assign(xh, patch);
+  xhWait = { ...xhWait, ...patch };
+  clearTimeout(xhTimer);
+  const wait = 110 - (Date.now() - xhLast);
+  if (wait > 0) return void (xhTimer = setTimeout(() => sendXh({}, sliders), wait));
+  const send = xhWait;
+  xhWait = null;
+  xhLast = Date.now();
+  const mine = ++xhSeq;
+  const r = await cmd("xh.set", send);
+  if (play3 !== "xh" || mine !== xhSeq) return;
+  if (!r.ok) return fail(r), loadXh();
+  // (a slider still moving keeps what the finger says)
+  xh = { ...r.data, ...xhWait };
+  paintXh(sliders);
+}
+
+// one listener for the whole sheet
+$("playSheet").addEventListener("input", (e) => {
+  if (e.target.id === "hudNote") return void (hudDraft = { page: hudPage, text: e.target.value });
+  if (e.target.id === "mdQ") return (modQ = e.target.value), paintModRows();
+  const k = e.target.dataset?.xsl;
+  if (!k) return;
+  slShow(e.target, Number(e.target.value));
+  void sendXh({ [k]: Number(e.target.value) });
+});
+$("playSheet").addEventListener("click", async (e) => {
+  const b = e.target.closest("button");
+  if (!b || b.classList.contains("wait") || b.classList.contains("busy")) return;
+  const d = b.dataset;
+  // mods
+  if (d.mdg) return buzz(8), loadMods(d.mdg);
+  if (d.md) return flipMod(b);
+  if (b.id === "mdClose") {
+    const dom = mods.domain;
+    await closeGame(mods.key, b);
+    return void setTimeout(() => play3 === "mods" && mods?.domain === dom && loadMods(dom), 1800);
+  }
+  // over the game
+  if (b.id === "hudOn") return buzz(), setHudTo("hud.set", { on: true }, b);
+  if (d.ht) return buzz(8), (hudTab = d.ht), paintHud();
+  if (d.hide) return buzz(), setHudTo("hud.press", { hide: false }, b);
+  if (d.quick) return buzz(20), (await setHudTo("hud.press", { quick: { secs: Number(d.quick), name: num(Number(d.quick) / 60, W.min) } }, b)) && toast(hud.playing ? "طلع فوق اللعبة ⏱️" : "بدأ المؤقت ⏱️");
+  if (d.timer) return buzz(20), setHudTo("hud.press", { timer: d.timer }, b);
+  if (d.stop) return buzz(12), setHudTo("hud.press", { stop: d.stop }, b);
+  if (d.page != null) {
+    // (what was written on the page before is kept)
+    const pages = [...hud.notes.pages];
+    pages[hudPage] = $("hudNote").value;
+    hudPage = Number(d.page);
+    hudDraft = null;
+    if (pages.join("\0") !== hud.notes.pages.join("\0")) return setHudTo("hud.set", { notes: { pages } });
+    return paintHud();
+  }
+  if (b.id === "noteUp") {
+    const pages = [...hud.notes.pages];
+    pages[hudPage] = $("hudNote").value;
+    if (!pages[hudPage].trim()) return toast("اكتب شي أول", true);
+    buzz(20);
+    $("hudNote").blur();
+    const done = working(b, "نطلّعها…");
+    const put = await cmd("hud.set", { notes: { pages } });
+    const r = put.ok ? await cmd("hud.press", { notes: true, page: hudPage }) : put;
+    done();
+    if (!r.ok) return fail(r);
+    hudDraft = null;
+    if (play3 !== "hud") return;
+    setHud(r.data);
+    paintHud();
+    return toast(hud.playing ? "طلعت فوق اللعبة ✓" : "انحفظت، وتطلع مع أول لعبة ✓");
+  }
+  if (b.id === "noteDown") return buzz(12), setHudTo("hud.press", { notes: false }, b);
+  if (b.id === "hudStats") return buzz(12), setHudTo("hud.set", { stats: { on: !hud.stats.on } });
+  if (d.corner) return buzz(8), setHudTo("hud.set", { stats: { corner: d.corner } });
+  if (d.size) return buzz(8), setHudTo("hud.set", { stats: { size: d.size } });
+  if (d.layout) return buzz(8), setHudTo("hud.set", { stats: { layout: d.layout } });
+  if (d.hcolor) return buzz(8), setHudTo("hud.set", { stats: { color: d.hcolor } });
+  if (d.item) {
+    buzz(8);
+    const items = hud.stats.items.includes(d.item) ? hud.stats.items.filter((x) => x !== d.item) : HUD_ITEMS.map(([k]) => k).filter((k) => k === d.item || hud.stats.items.includes(k));
+    if (!items.length) return toast("خلّ واحد منهم على الأقل", true);
+    return setHudTo("hud.set", { stats: { items } });
+  }
+  // the crosshair
+  if (b.id === "xhOn") {
+    buzz(12);
+    const on = !(xh.on && xh.shown);
+    b.classList.add("wait");
+    const r = await cmd("xh.on", { on });
+    b.classList.remove("wait");
+    if (!r.ok) return fail(r);
+    if (play3 !== "xh") return;
+    xh = r.data;
+    return paintXh();
+  }
+  if (d.xg) return buzz(8), loadXhGroup(d.xg);
+  if (d.xr) return buzz(10), sendXh({ ...xhReady.get(xhGroup).find((x) => x.id === d.xr).look }, true);
+  if (d.xm) return buzz(10), sendXh({ shape: "img", img: d.xm }, true);
+  if (d.xc) return buzz(8), sendXh({ color: d.xc });
+  if (b.id === "xhLine") return buzz(8), sendXh({ outline: !xh.outline });
+});
 
 // ---- 💻 PC ----
 // ---- 📊 «الحالة»: the PC's numbers with the last 10 minutes, the card, the programs using the most, drives, parts ----
@@ -5396,9 +5970,14 @@ $("byeBtn").addEventListener("click", async () => {
 if (standalone) $("homeHint").classList.add("hidden");
 function paintPush() {
   const btn = $("pushBtn");
+  // on and working: the whole card steps aside for one green line (it comes back when the phone or the PC let go of it)
+  const fine = pushOn() && !pushLost;
+  $("pushCard").classList.toggle("hidden", fine);
+  $("pushOk").classList.toggle("hidden", !fine);
+  $("pushOk").innerHTML = `${TICK}التنبيهات توصل جوالك`;
   if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
     btn.classList.add("hidden");
-    $("pushHint").textContent = isIos && !standalone ? "عشان توصلك التنبيهات على الآيفون: اضغط زر المشاركة ← «إضافة إلى الشاشة الرئيسية»، وافتحها من هناك." : "متصفحك ما يدعم التنبيهات.";
+    $("pushHint").textContent = isIos && !standalone ? "بالآيفون لازم تحطها على شاشة جوالك أول: زر المشاركة ← «إضافة إلى الشاشة الرئيسية»، وافتحها من هناك." : "متصفحك ما يدعم التنبيهات.";
     return;
   }
   // «لا تسمح» once: the phone answers no forever without asking, so the button can't help — the way to allow it instead
@@ -5411,17 +5990,14 @@ function paintPush() {
       : "التنبيهات مقفلة لهالصفحة. اضغط القفل جنب العنوان فوق ← الأذونات ← الإشعارات ← اسمح (ولو هي على شاشتك الرئيسية: اضغط مطوّل على أيقونتها ← معلومات التطبيق ← الإشعارات).";
     return;
   }
-  $("pushHint").textContent = PUSH_HINT;
-  if (Notification.permission === "granted" && localStorage.getItem("nk-push")) {
-    btn.innerHTML = `${TICK}التنبيهات شغّالة`;
-    btn.classList.add("ghost");
-  }
+  $("pushHint").textContent = pushLost ? "وقفت التنبيهات. اضغط وترجع توصلك." : PUSH_HINT;
 }
-const PUSH_HINT = "يوصلك على جوالك: انثبّت المود، اللعبة خلصت تنزيل، تحديث للعبة عندك، لعبة صارت مجانية، نزل سعر لعبة، وتنبيهات البيسي اللي تختارها تحت.";
+let pushLost = false; // the phone's own sign-up failed after it was on: the button comes back
+const PUSH_HINT = "توصلك حتى لو الصفحة مسكّرة، وأنت تختار وش يوصلك.";
 // notifications on for this phone (asked and allowed, and given to the PC)
 const pushOn = () => window.Notification?.permission === "granted" && Boolean(localStorage.getItem("nk-push"));
 // "we'll tell you": true only with notifications on — else it says how to turn them on (never a promise that won't come)
-const onPhone = (t) => (pushOn() ? t : `${plain(t)}. بس فعّل التنبيهات من «الإعدادات» عشان توصل جوالك`);
+const onPhone = (t) => (pushOn() ? t : `${plain(t)}. بس فعّل التنبيهات من ${tab === "set" ? "فوق" : "«الإعدادات»"} عشان توصل جوالك`);
 // the phone signs up once with its own keys (ECDSA P-256) and gives them to each of its PCs,
 // so every PC can reach the same subscription
 async function phoneVapid() {
@@ -5470,7 +6046,9 @@ async function syncPush() {
     if (pushInfo?.endpoint !== s.sub.endpoint || pushInfo?.multi !== pcs().length > 1) {
       if (await registerPush(s)) pushInfo = { endpoint: s.sub.endpoint, multi: pcs().length > 1 };
     }
+    if (pushLost) (pushLost = false), paintPush();
   } catch {
+    (pushLost = navigator.onLine !== false), paintPush();
     // the browser said no: the button in the settings tries again
   } finally {
     syncing = false;
@@ -5487,6 +6065,7 @@ $("pushBtn").addEventListener("click", async () => {
     if (!(await registerPush(s))) return toast(ERR.TIMEOUT, true);
     pushInfo = { endpoint: s.sub.endpoint, multi: pcs().length > 1 };
     localStorage.setItem("nk-push", "1");
+    pushLost = false;
     toast("تمام! التنبيهات بتوصلك 🔔");
   } catch {
     toast("ما قدرنا نفعّل التنبيهات", true);
@@ -10151,6 +10730,8 @@ const goTab = (t) => {
   const [name, cat, act] = String(t ?? "").split(":");
   if (!TABS.includes(name)) return;
   document.querySelector(`nav [data-tab="${name}"]`)?.click();
+  // (a mod that didn't work: the mods open, not only the games page)
+  if (cat === "mods") return void (saved() && openPlay("mods"));
   if (cat) pickCat($(`tab-${name}`), cat);
   if (act === "cam" && saved() && !camCleanup) {
     camAsked = Date.now();
