@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <!-- only this page's own scripts run (scripts/remote-page.mjs fills in the policy with their hashes) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TC1nR8coV5g1Xsg0ZJC2LD54vN7objVUN7nsV3cCfUw=' 'sha256-wClVgBepER6UaUvSxEpULgQjcjoSqdrUNRIbRyZLUxg=' 'sha256-N9Jus6Aw0IMlD9nLquQonzNCo/S+wT6RY9uTqN6j6c4=' 'sha256-YUs0juvL6DiC5JqUT5wcaz+y09ZPG8TzwN6tSJDL92U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' wss://nuke-relay.nuke-gcc.workers.dev https://www.wikidata.org https://en.wikipedia.org https://ar.wikipedia.org; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TC1nR8coV5g1Xsg0ZJC2LD54vN7objVUN7nsV3cCfUw=' 'sha256-wClVgBepER6UaUvSxEpULgQjcjoSqdrUNRIbRyZLUxg=' 'sha256-1GHmt5zOJ6n7x2fMDF/DsGb5ZMrqPfgsjjyCwSNjIrg=' 'sha256-YUs0juvL6DiC5JqUT5wcaz+y09ZPG8TzwN6tSJDL92U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' wss://nuke-relay.nuke-gcc.workers.dev https://www.wikidata.org https://en.wikipedia.org https://ar.wikipedia.org; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0e0a0a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -16,7 +16,7 @@
 <link rel="icon" href="remote-icon.png" />
 <link rel="apple-touch-icon" href="remote-app.png" />
 <title>NUKE GG</title>
-<script src="rx-game.js?v=3fd557a3d0" defer></script>
+<script src="rx-game.js?v=9e1006fdf8" defer></script>
 <!-- opens fast: the font never holds the first paint back (the phone's own font shows first; remote-sw.js keeps it on
      the phone for next time). No inline handler (the page's CSP): the script under it turns the sheet on once it loaded -->
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
@@ -699,12 +699,11 @@
   .talk p, .msgstate { font-weight: 600; }
   .msgstate.reply { font-size: var(--fs-row); font-weight: 700; }
   /* tiny labels */
-  .stat span, .stat small, .week span, .speed span, .speed small, .g .s, .app, .arow .live, .tag, .g .pic i, nav button, #srvRegions .b small { font-size: var(--fs-label); }
+  .stat span, .stat small, .week span, .speed span, .speed small, .g .s, .app, .arow .live, .tag, .g .pic i, nav button { font-size: var(--fs-label); }
   .stat small { line-height: 1.5; }
   /* numbers */
   .vol b, .speed b { font-size: var(--fs-num-l); }
   .stat b, .week b, .tpick { font-size: var(--fs-num-m); }
-  #srvRegions .b b { font-family: var(--f-num); font-weight: 700; font-size: var(--fs-num-s) !important; letter-spacing: .3px; }
   /* buttons: one height per kind */
   .wide, .linkrow button, .clip a { min-height: var(--h-btn); font-size: var(--fs-card); }
   .linkrow { gap: var(--sp-tile); }
@@ -1428,9 +1427,20 @@
   .ring .rg small { font-size: 14px; color: var(--dim); }
   .ring > span { display: block; font-size: var(--fs-body); font-weight: 700; }
   .ring > small { display: block; font-size: var(--fs-label); color: var(--dim); line-height: 1.6; }
-  .srvhow { margin: 2px 2px 8px; }
-  #srvGames .setrow { padding: 7px 4px; }
-  #srvGames .setrow small:empty { display: none; }
+  .srvbest { margin: 0 2px 10px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; font-size: 22px; font-weight: 800; line-height: 1.4; }
+  .srvbest b { font-family: var(--f-num); font-size: 38px; font-weight: 700; line-height: 1; }
+  .srvbest small { flex-basis: 100%; font-size: var(--fs-label); font-weight: 400; color: var(--dim); line-height: 1.7; }
+  .srvbest.wait { font-size: var(--fs-body); font-weight: 400; color: var(--dim); }
+  .srvrow { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 2px; border-top: 1px solid rgba(255,255,255,.06); }
+  .srvrow > img, .srvrow > i { width: 72px; height: 42px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: rgba(255,255,255,.06); display: grid; place-items: center; font: 700 15px var(--f-num); color: var(--dim); }
+  .srvrow > div { flex: 1; min-width: 0; }
+  .srvrow b { display: block; font-size: var(--fs-body); line-height: 1.45; text-align: right; overflow-wrap: anywhere; }
+  .srvrow small { display: block; text-align: right; font-size: var(--fs-label); color: var(--dim); line-height: 1.7; }
+  .srvrow small bdi { font-family: var(--f-num); font-weight: 700; font-size: 15px; }
+  .srvrow .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-inline: 4px; }
+  .srvrow .bell { min-width: 78px; min-height: 44px; border-radius: 12px; background: rgba(255,255,255,.06); font-size: var(--fs-label); font-weight: 700; color: var(--dim); }
+  .srvrow .bell.on { color: var(--gold); box-shadow: inset 0 0 0 1.5px var(--gold); }
+  #srvLog h3 { margin: 16px 2px 4px; font-size: var(--fs-body); font-weight: 800; }
   @media (prefers-reduced-motion: reduce) { .ring circle.v { transition: none; } }
   .stat.full { position: relative; padding: 12px 14px; }
   .stat.full .spark { position: absolute; inset-inline-end: 12px; top: 12px; width: 42%; height: calc(100% - 24px); margin: 0; }
@@ -1938,9 +1948,14 @@
       </section>
       <section data-cat="net" id="srvBox">
         <h2><span>أقرب سيرفر</span><button id="srvGo" class="more">قيس</button></h2>
-        <p id="srvBest" class="hint" style="margin:0 2px 10px">نقيس بنق البيسي لسيرفرات الألعاب بالخليج والعالم.</p>
-        <div id="srvRegions" class="grid three" style="gap:8px"></div>
-        <div id="srvGames" style="margin-top:10px"></div>
+        <p id="srvBest" class="srvbest">نقيس بنق البيسي لسيرفرات الألعاب.</p>
+        <div id="srvGames"></div>
+        <div id="srvLog" class="hidden"></div>
+      </section>
+      <section data-cat="net" id="stsBox" class="hidden">
+        <h2><span>السيرفرات طايحة؟</span><button id="stsGo" class="more">شوف</button></h2>
+        <p id="stsBig" class="srvbest"></p>
+        <div id="stsList"></div>
       </section>
       <section data-cat="net">
         <h2><span>سرعة نت البيسي</span><span id="speedWhen" class="was"></span></h2>
@@ -2640,7 +2655,7 @@ const loadJsQR = () =>
     : new Promise((resolve, reject) => {
         const sc = document.createElement("script");
         // our own copy (jsQR 1.4.0, Apache-2.0, jsqr-LICENSE.txt next to it): nothing from another site runs on this page
-        sc.src = "jsqr.js?v=3fd557a3d0";
+        sc.src = "jsqr.js?v=9e1006fdf8";
         sc.onload = () => resolve(window.jsQR);
         sc.onerror = reject;
         document.head.appendChild(sc);
@@ -3549,7 +3564,7 @@ document.querySelectorAll("nav [data-tab]").forEach((b) =>
 function refresh() {
   if (tab === "games") return Promise.all([loadGames(), loadModSum(), loadShots(), loadLimit(), loadSteam(), loadFriends()]);
   if (tab === "pc") return Promise.all([loadVol(), loadAppVol(), loadApps(), loadRunning(), loadSound(), loadScreen(), loadBt(), loadDeck(), loadComing(), loadGuard(), loadClicker()]);
-  if (tab === "stat") return Promise.all([loadBill(), loadStatus(), loadHeavy(), loadDrives(), loadSpecs(), loadPriv(), loadSpeed(), loadServers(true)]);
+  if (tab === "stat") return Promise.all([loadBill(), loadStatus(), loadHeavy(), loadDrives(), loadSpecs(), loadPriv(), loadSpeed(), loadServers(true), loadStatusOf(), loadMatches()]);
   if (tab === "set") return Promise.all([loadAlerts(), loadLimit(), loadStatus()]);
   if (tab === "screen") return loadScreens();
   if (tab === "sounds") return loadSounds();
@@ -4867,7 +4882,7 @@ async function flipMod(b) {
 
 // ── «فوق اللعبة» ──
 let hud = null, hudTab = "timers", hudPage = null, hudOff = 0, hudTick = 0, hudDraft = null; // hudDraft = words written and not sent yet { page, text }
-const HUD_ITEMS = [["fps", "الفريمات"], ["low1", "أسوأ لحظة"], ["gpuTemp", "حرارة الكرت"], ["gpuUse", "استخدام الكرت"], ["vram", "ذاكرة الكرت"], ["cpuUse", "المعالج"], ["ram", "الرامات"], ["ping", "البنق"], ["clock", "الساعة"], ["frameTime", "وقت الفريم"], ["low01", "أسوأ لحظة جداً"], ["gpuClock", "سرعة الكرت"], ["memClock", "سرعة ذاكرته"], ["fan", "مروحة الكرت"], ["power", "كهرباء الكرت"], ["cpuClock", "سرعة المعالج"]];
+const HUD_ITEMS = [["fps", "الفريمات"], ["low1", "أسوأ لحظة"], ["gpuTemp", "حرارة الكرت"], ["gpuUse", "استخدام الكرت"], ["vram", "ذاكرة الكرت"], ["cpuUse", "المعالج"], ["ram", "الرامات"], ["ping", "البنق"], ["city", "مدينة السيرفر"], ["clock", "الساعة"], ["frameTime", "وقت الفريم"], ["low01", "أسوأ لحظة جداً"], ["gpuClock", "سرعة الكرت"], ["memClock", "سرعة ذاكرته"], ["fan", "مروحة الكرت"], ["power", "كهرباء الكرت"], ["cpuClock", "سرعة المعالج"]];
 const HUD_COLORS = [["#ffffff", "أبيض"], ["#00ff66", "أخضر"], ["#ffe600", "أصفر"], ["#00e5ff", "سماوي"], ["#ff8a1f", "برتقالي"], ["#ff4df0", "وردي"]];
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 async function loadHud(first = false) {
@@ -7000,11 +7015,11 @@ async function loadServers(soft = false) {
   srvAt = Date.now();
   const done = working($("srvGo"), "");
   try {
-    $("srvBest").textContent = "نقيس بنق البيسي لكل مدينة…";
+    if (!srvData) $("srvBest").classList.add("wait"), ($("srvBest").textContent = "نقيس بنق البيسي لكل مدينة…");
     const r = await cmd("servers.scan", {}, 30000);
     if (!r.ok) {
       $("srvBox").classList.toggle("hidden", r.error === "REMOTE_NOT_ALLOWED");
-      $("srvBest").textContent = "";
+      if (!srvData) $("srvBest").textContent = "ما قدرنا نقيس. اضغط «قيس».";
       return;
     }
     srvData = r.data;
@@ -7017,37 +7032,102 @@ function paintServers() {
   const d = srvData;
   if (!d) return;
   const best = d.cities[0];
-  $("srvBest").innerHTML = best ? `أقرب سيرفر لك: <b style="color:${msTone(best.ms)}">${esc(best.name)}</b> <span dir="ltr">${best.ms} ms</span>` : "";
-  $("srvRegions").innerHTML = d.regions.map((x) => `<div class="b" style="min-height:62px;padding:8px 6px"><small style="color:${msTone(x.ms)};font-weight:700">${esc(x.name)}</small><b dir="ltr" style="font-size:17px">${x.state === "down" ? "طافي" : x.ms == null ? "—" : x.ms + " ms"}</b></div>`).join("");
+  $("srvBest").classList.toggle("wait", !best);
+  $("srvBest").innerHTML = best ? `<span>${esc(best.name)}</span><b dir="ltr" style="color:${msTone(best.ms)}">${best.ms}</b><small>أقرب مدينة لبيسيك${d.down?.length ? `. طافي الحين: ${esc(d.down.join("، "))}` : ""}</small>` : "ما ردّت ولا مدينة. شوف نت البيسي.";
   // games we can steer from here: Valve's, Overwatch, Dead by Daylight, Rainbow Six (its own file), any game blocked on the PC
   const STEER = { sdr: 1, cloud: 1, hosts: 1, custom: 1, ini: 1 };
-  const steer = d.games.some((g) => STEER[g.kind]);
+  const near = (g) => (g.near ? `${esc(g.near.name)} <bdi dir="ltr" style="color:${msTone(g.near.ms)}">${g.near.ms}</bdi>` : "");
+  const pic = (g) => (g.pic ? `<img src="${esc(g.pic)}" alt="" loading="lazy" />` : `<i>${esc(initials(g.name))}</i>`);
+  // (a game whose servers we don't know is steered from the PC; here only once it is)
+  const steer = d.games.filter((g) => STEER[g.kind] && (g.kind !== "custom" || g.blocked));
+  const rest = d.games.filter((g) => !STEER[g.kind]);
   $("srvGames").innerHTML =
-    (steer ? `<p class="hint srvhow">«القريب بس» نبلك لك السيرفرات البعيدة عن اللعبة عشان تدخلك القريب. يطلع سؤال من ويندوز على البيسي.</p>` : "") +
-    (d.down?.length ? `<p class="hint" style="margin:0 2px 8px;color:var(--gold)">طافي الحين: ${esc(d.down.join("، "))}</p>` : "") +
-    d.games
-      .map((g) =>
-        STEER[g.kind]
-          ? `<div class="setrow"><div><b dir="auto">${esc(g.name)}</b><small>${g.blocked ? `${TICK}تدخلك القريب بس${g.blocked.after?.worst ? ` (أبعدها ${g.blocked.after.worst} ms)` : ""}` : ""}${g.tip ? " " + esc(SRV_TIPS[g.tip] || "") : ""}</small></div><button class="chip" data-srv="${esc(g.id ?? g.appId)}" data-on="${g.blocked ? 1 : 0}">${g.blocked ? "رجّعها" : "القريب بس"}</button></div>`
-          : `<div class="setrow"><div><b dir="auto">${esc(g.name)}</b><small>${esc(SRV_TIPS[g.tip] || "")}</small></div></div>`,
+    (steer.length ? '<h2><span>خلّني على القريب بس</span></h2><p class="hint" style="margin:0 2px 6px">نقفل عن اللعبة السيرفرات البعيدة. ويندوز يسألك على البيسي مرة.</p>' : "") +
+    steer
+      .map(
+        (g) =>
+          `<div class="srvrow">${pic(g)}<div><b dir="auto">${esc(g.name)}</b><small>${g.blocked ? "البعيد مقفول" : near(g)}</small></div><button type="button" class="sw${g.blocked ? " on" : ""}" role="switch" aria-checked="${Boolean(g.blocked)}" aria-label="خلّني على القريب بس: ${esc(g.name)}" data-srv="${esc(g.id ?? g.appId)}"></button></div>`,
       )
-      .join("");
+      .join("") +
+    rest.map((g) => `<div class="srvrow">${pic(g)}<div><b dir="auto">${esc(g.name)}</b><small>${near(g)}${g.near ? " · " : ""}${esc(SRV_TIPS[g.tip] || "")}</small></div></div>`).join("");
   $("srvGames").querySelectorAll("[data-srv]").forEach((b) =>
     b.addEventListener("click", async () => {
-      const done = working(b, "");
+      if (b.classList.contains("wait")) return;
+      b.classList.add("wait");
       try {
-        const on = b.dataset.on === "1";
+        const on = b.classList.contains("on");
         const r = await cmd(on ? "servers.clear" : "servers.near", { id: b.dataset.srv }, 5 * 60e3);
         if (!r.ok) return fail(r);
         buzz(30);
-        toast(on ? "رجعت كل السيرفرات" : `تم ✓ ${r.data?.game ?? ""} بتدخلك ${(r.data?.kept || []).slice(0, 3).join("، ")}`);
-        await loadServers();
+        const g = d.games.find((x) => String(x.id ?? x.appId) === b.dataset.srv);
+        if (g) g.blocked = on ? null : (g.blocked ?? { count: r.data?.blocked?.length ?? 0 });
+        toast(on ? "رجعت كل السيرفرات" : `${r.data?.game || g?.name || ""} بتدخلك ${(r.data?.kept || []).slice(0, 3).join("، ")}`);
+        paintServers();
       } finally {
-        done();
+        b.classList.remove("wait");
       }
     }),
   );
 }
+// ---- «السيرفرات طايحة؟» and the last matches (a PC without them yet, an older NUKE GG: neither is shown) ----
+const STS = { up: ["شغّالة", "var(--green)"], issue: ["فيها مشكلة", "var(--gold)"], maint: ["صيانة", "var(--gold)"], down: ["طايحة", "var(--red)"], unknown: ["ما قدرنا نشوفها", "rgba(255,255,255,.25)"] };
+const STS_PART = { login: "تسجيل الدخول", match: "البحث عن قيم", voice: "الصوت", friends: "الأصدقاء والرسايل", game: "اللعب نفسه", shop: "المتجر داخل اللعبة" };
+let stsAt = 0;
+async function loadStatusOf(soft = true) {
+  if (soft && Date.now() - stsAt < 60e3) return;
+  stsAt = Date.now();
+  const r = await cmd("srv.status", { force: !soft }, 20000);
+  $("stsBox").classList.toggle("hidden", !r.ok);
+  if (r.ok) paintSts(r.data);
+}
+function paintSts(d) {
+  const RANK = { down: 0, maint: 1, issue: 2, up: 3, unknown: 4 };
+  const l = [...d.list].sort((a, b) => RANK[a.state] - RANK[b.state]);
+  const off = l.filter((s) => s.state === "down" || s.state === "maint").map((s) => s.name);
+  $("stsBig").innerHTML = !d.online
+    ? "المشكلة من نت البيسي<small>ما وصل ولا لشركة منهم.</small>"
+    : off.length
+      ? `طايحة الحين: ${esc(off.join("، "))}<small>المشكلة من سيرفراتهم، مو من نتك.</small>`
+      : "كل شي شغّال<small>لو لعبة منهم ما تدخل معك، فالمشكلة من نتك.</small>";
+  $("stsList").innerHTML = l
+    .map((s) => {
+      const say = [STS[s.state]?.[0] ?? "", s.state === "up" ? "" : s.what || STS_PART[s.part] || ""].filter(Boolean).join(" · ");
+      return `<div class="srvrow"><span class="dot" style="background:${STS[s.state]?.[1] ?? "var(--dim)"}"></span><div><b>${esc(s.name)}</b><small>${esc(say)}</small></div><button type="button" class="bell${s.tell ? " on" : ""}" aria-pressed="${s.tell}" aria-label="نبّهني لو ${esc(s.name)} طاحت أو رجعت" data-sts="${esc(s.id)}">${s.tell ? "بننبّهك" : "نبّهني"}</button></div>`;
+    })
+    .join("");
+  $("stsList").querySelectorAll("[data-sts]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const on = !b.classList.contains("on");
+      b.classList.toggle("on", on);
+      b.textContent = on ? "بننبّهك" : "نبّهني";
+      const r = await cmd("srv.tell", { id: b.dataset.sts, on });
+      if (!r.ok) {
+        b.classList.toggle("on", !on);
+        b.textContent = on ? "نبّهني" : "بننبّهك";
+        return fail(r);
+      }
+      buzz(15);
+      if (on) toast(`بننبّهك لو ${d.list.find((x) => x.id === b.dataset.sts)?.name ?? ""} طاحت أو رجعت`);
+    }),
+  );
+}
+async function loadMatches() {
+  const r = await cmd("srv.log");
+  const l = r.ok ? r.data.list : [];
+  $("srvLog").classList.toggle("hidden", !l.length);
+  if (!l.length) return;
+  $("srvLog").innerHTML =
+    "<h3>آخر مبارياتك</h3>" +
+    l.map((m) => `<div class="srvrow"><div><b>${esc(m.city || "مدينة ما نعرفها")}</b><small dir="auto">${esc(m.name)}</small></div><small><bdi dir="ltr" style="font-size:22px;color:${msTone(m.ms)}">${m.ms ?? "—"}</bdi></small></div>`).join("");
+}
+$("stsGo").addEventListener("click", async () => {
+  const done = working($("stsGo"), "");
+  try {
+    await loadStatusOf(false);
+  } finally {
+    done();
+  }
+});
 $("srvGo").addEventListener("click", () => void loadServers(false));
 
 // ---- 👥 «العب مع ربعك» ----
