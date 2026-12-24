@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <!-- only this page's own scripts run (scripts/remote-page.mjs fills in the policy with their hashes) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TC1nR8coV5g1Xsg0ZJC2LD54vN7objVUN7nsV3cCfUw=' 'sha256-wClVgBepER6UaUvSxEpULgQjcjoSqdrUNRIbRyZLUxg=' 'sha256-1GHmt5zOJ6n7x2fMDF/DsGb5ZMrqPfgsjjyCwSNjIrg=' 'sha256-YUs0juvL6DiC5JqUT5wcaz+y09ZPG8TzwN6tSJDL92U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' wss://nuke-relay.nuke-gcc.workers.dev https://www.wikidata.org https://en.wikipedia.org https://ar.wikipedia.org; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TC1nR8coV5g1Xsg0ZJC2LD54vN7objVUN7nsV3cCfUw=' 'sha256-wClVgBepER6UaUvSxEpULgQjcjoSqdrUNRIbRyZLUxg=' 'sha256-pTQRkEJOX1z9Yd+jeJrfrVOSQqvowh/QHfSekuADhAA=' 'sha256-YUs0juvL6DiC5JqUT5wcaz+y09ZPG8TzwN6tSJDL92U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' wss://nuke-relay.nuke-gcc.workers.dev https://www.wikidata.org https://en.wikipedia.org https://ar.wikipedia.org; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0e0a0a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -16,7 +16,7 @@
 <link rel="icon" href="remote-icon.png" />
 <link rel="apple-touch-icon" href="remote-app.png" />
 <title>NUKE GG</title>
-<script src="rx-game.js?v=9e1006fdf8" defer></script>
+<script src="rx-game.js?v=f292c4467d" defer></script>
 <!-- opens fast: the font never holds the first paint back (the phone's own font shows first; remote-sw.js keeps it on
      the phone for next time). No inline handler (the page's CSP): the script under it turns the sheet on once it loaded -->
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
@@ -186,9 +186,9 @@
   .av .ic.ini svg { width: 18px; height: 18px; }
   .av .nm { width: 29%; min-width: 0; font-weight: 700; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
   .av .nm small { display: block; font-size: 11.5px; font-weight: 700; color: var(--green); }
-  .av input { flex: 1; min-width: 0; -webkit-appearance: none; appearance: none; height: 34px; background: transparent; direction: ltr; touch-action: none; }
-  .av input::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--gold), var(--red)) 0 / var(--p, 0%) 100% no-repeat, rgba(255,255,255,.1); }
-  .av input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.5); }
+  :is(.av, .scr-pan .vrow) input { flex: 1; min-width: 0; -webkit-appearance: none; appearance: none; height: 34px; background: transparent; direction: ltr; touch-action: none; }
+  :is(.av, .scr-pan .vrow) input::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--gold), var(--red)) 0 / var(--p, 0%) 100% no-repeat, rgba(255,255,255,.1); }
+  :is(.av, .scr-pan .vrow) input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.5); }
   .av.muted input::-webkit-slider-runnable-track { background: linear-gradient(90deg, #5a4a4b, #5a4a4b) 0 / var(--p, 0%) 100% no-repeat, rgba(255,255,255,.1); }
   .av .mt { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--card2); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.85); }
   .av .mt svg { width: 18px; height: 18px; }
@@ -1193,30 +1193,69 @@
   :root[data-motion="reduce"] .sbp.play::after { animation: none; }
   .mon-hero { position: relative; margin: 4px auto 18px; width: min(100%, 420px); }
   .mon-hero .bez { position: relative; aspect-ratio: 16/9; border-radius: 16px; padding: 7px; background: linear-gradient(#2a2122, #171112); box-shadow: inset 0 0 0 1.5px #3a2c2d, 0 18px 40px -20px rgba(239,59,45,.55); }
-  .mon-hero .glass { position: relative; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #241a1b, #0b0808); }
+  .mon-hero .glass { display: block; padding: 0; position: relative; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #241a1b, #0b0808); }
   .mon-hero .glass img { width: 100%; height: 100%; object-fit: cover; display: block; animation: scrIn .6s cubic-bezier(.2,.9,.3,1) both; }
   .mon-hero .glass::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); pointer-events: none; }
+  .mon-hero .play { position: absolute; z-index: 2; inset: 0; margin: auto; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(14,10,10,.62); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22); }
+  .mon-hero .play svg { width: 28px; height: 28px; margin-inline-start: 2px; }
+  .mon-hero .glass:active .play { transform: scale(.92); }
   .mon-hero .stand { width: 26%; height: 14px; margin: 0 auto; background: linear-gradient(#231a1b, #120d0d); clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
   .mon-hero .foot { width: 40%; height: 6px; margin: 0 auto; border-radius: 4px; background: #231a1b; }
   .mon-hero .tag { position: absolute; top: 14px; inset-inline-start: 16px; z-index: 2; }
   @keyframes scrIn { from { clip-path: inset(49% 0 49% 0); filter: brightness(3); } 60% { clip-path: inset(0 0 0 0); filter: brightness(1.6); } to { clip-path: inset(0); filter: none; } }
   .scr-go { width: 100%; min-height: 56px; font-size: 17px; }
   .scr-go:disabled { background: var(--card2); color: var(--dim); box-shadow: inset 0 0 0 1.5px var(--line); }
-  .scr-mons { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-  .scr-mons button { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 16px; background: var(--card2); text-align: right; box-shadow: inset 0 0 0 1.5px var(--line); }
-  .scr-mons button.on { box-shadow: inset 0 0 0 2px var(--gold); }
-  .scr-mons img, .scr-mons .ph { width: 100%; aspect-ratio: 16/9; border-radius: 10px; object-fit: cover; background: #0b0808; display: block; }
-  .scr-mons b { font-size: 14px; } .scr-mons small { color: var(--dim); font-size: 12px; font-family: Rajdhani, system-ui, sans-serif; }
+  /* what to watch: the screens, then each open program — one press shows it (the same cards on the tab and under the picture) */
+  .scr-src { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 8px; }
+  .srcc { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 7px; min-height: 106px; padding: 11px 6px 9px; border-radius: 16px; background: var(--card2); color: #fff; text-align: center; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .srcc.on { box-shadow: inset 0 0 0 2px var(--gold); }
+  .srcc:active { transform: translateY(2px) scale(.97); }
+  .srcc .pic { width: 42px; height: 42px; flex: none; border-radius: 11px; object-fit: contain; display: grid; place-items: center; background: #0b0808; font-weight: 800; font-size: 18px; color: rgba(255,255,255,.7); }
+  .srcc img.pic { background: none; }
+  .srcc b { font-size: 12.5px; font-weight: 700; line-height: 1.5; max-width: 100%; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .srcc small { font-size: 11px; color: var(--dim); line-height: 1.4; margin-top: -4px; }
+  /* a screen: a small drawn monitor with its number (the last picture this phone saw of it behind) */
+  .srcc .mon { position: relative; width: 66px; height: 42px; flex: none; border-radius: 8px; overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #2b1f20, #0b0808); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16); display: grid; place-items: center; font-family: Rajdhani, system-ui, sans-serif; font-weight: 700; font-size: 22px; }
+  .srcc .mon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+  .srcc .mon i { position: relative; font-style: normal; text-shadow: 0 1px 6px #000; }
+  .srcc.on .mon i { color: var(--gold); }
+  .scr-src > p { grid-column: 1 / -1; margin: 4px 2px; }
   .scr-q { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   /* the live view */
-  .scrx { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 64; background: #000; display: flex; flex-direction: column; touch-action: none; user-select: none; -webkit-user-select: none; }
-  .scrx .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; display: grid; place-items: center; }
+  .scrx { --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px); --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px);
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 64; background: #000; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .scrv { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .scrx .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #000; }
   .scrx video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 0 0; will-change: transform; background: #000; }
+  /* held upright (owner, 2026-12-24: the picture used to be a strip in the middle of a black screen): the picture on top at its own
+     shape, everything you can do right under it — nothing to open */
+  .scrx.up { background: #0e0a0a; }
+  .scrx.up .top { position: static; order: -1; flex: none; background: none; padding-bottom: 8px; }
+  .scrx.up .stage { flex: none; height: var(--pic, 56vw); }
+  .scrx.up .dock { display: none; }
+  .scrx.up #scrPan { position: static; flex: 1; min-height: 0; max-height: none; width: auto; transform: none; border-radius: 0; box-shadow: none; background: none; padding-top: 12px; overscroll-behavior: contain; }
+  .scrx.up #scrPan .grab { display: none; }
+  .scr-pan { scrollbar-width: none; }
+  .scr-pan::-webkit-scrollbar { display: none; }
+  .scrx:not(.up) .scr-tools, .scrx:not(.up) .bigger { display: none; }
+  .scrx .bigger { position: absolute; z-index: 3; bottom: 10px; inset-inline-end: 10px; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: #fff; background: rgba(14,10,10,.66); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+  .scrx .bigger svg { width: 22px; height: 22px; }
+  .scrx .bigger:active { transform: scale(.93); }
+  .scr-tools { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 4px; }
+  .scrx .scr-tools .tool { min-width: 0; min-height: 64px; justify-content: center; padding: 8px 2px; font-size: 12px; background: var(--card2); }
+  /* turned by us, for a phone whose own turning is locked (every iPhone here): the whole view on its side */
+  .scrx.turn { --sl: env(safe-area-inset-top, 0px); --sr: env(safe-area-inset-bottom, 0px); --st: env(safe-area-inset-right, 0px); --sb: env(safe-area-inset-left, 0px); }
+  .scrx.turn .scrv { inset: 0 auto auto 0; transform-origin: 0 0; }
+  .scrx.turn .scr-pan { touch-action: pan-x pan-y; }
+  body.scr-turned .toast { inset: auto; top: 50%; left: 50%; margin: 0; width: max-content; max-width: 70vh; transform: translate(-50%, -50%) rotate(90deg) translateY(calc(-50vw + 84px)); }
+  body.scr-turned .toast.show { transform: translate(-50%, -50%) rotate(90deg) translateY(calc(-50vw + 76px)); }
   .scrx.fill video { object-fit: cover; }
   /* while the PC's screen is open the messages sit at the top, never over the buttons (owner's iPhone, 2026-10-30) */
-  body:has(.scrx) .toast { z-index: 67; bottom: auto; top: calc(64px + env(safe-area-inset-top)); transform: translateY(-12px); pointer-events: none; }
-  body:has(.scrx) .toast.show { transform: none; }
-  .scrx .again { position: absolute; z-index: 3; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); translate: -50% 0; display: flex; align-items: center; gap: 9px; padding: 9px 16px 9px 14px; border-radius: 999px; background: rgba(14,10,10,.72); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255,201,60,.28), 0 8px 24px -8px #000; color: #fff; font-weight: 800; font-size: 13.5px; line-height: 1.6; white-space: nowrap; pointer-events: none; animation: scrAgainIn .25s ease-out both; }
+  body:not(.scr-turned):has(.scrx) .toast { bottom: auto; top: calc(64px + env(safe-area-inset-top)); transform: translateY(-12px); }
+  body:has(.scrx) .toast { z-index: 67; pointer-events: none; }
+  body:not(.scr-turned):has(.scrx) .toast.show { transform: none; }
+  .scrx .again { position: absolute; z-index: 3; left: 50%; bottom: calc(96px + var(--sb)); translate: -50% 0; display: flex; align-items: center; gap: 9px; padding: 9px 16px 9px 14px; border-radius: 999px; background: rgba(14,10,10,.72); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255,201,60,.28), 0 8px 24px -8px #000; color: #fff; font-weight: 800; font-size: 13.5px; line-height: 1.6; white-space: nowrap; pointer-events: none; animation: scrAgainIn .25s ease-out both; }
+  .scrx.up .again { bottom: 14px; }
   .scrx .again.hidden { display: none; }
   .scrx .again .spin { width: 16px; height: 16px; flex-shrink: 0; border-radius: 50%; border: 2.5px solid rgba(255,201,60,.22); border-top-color: var(--gold); animation: spin .9s linear infinite; }
   @keyframes scrAgainIn { from { opacity: 0; translate: -50% 6px; } }
@@ -1225,7 +1264,7 @@
   .scrx .dock { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: safe center; }
   .scrx .dock::-webkit-scrollbar { display: none; }
   .scrx .tool { flex-shrink: 0; }
-  .scr-pan { position: absolute; z-index: 5; inset-inline: 0; bottom: 0; max-height: 72%; overflow-y: auto; background: rgb(16,11,12); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 40px -10px #000, inset 0 1px 0 rgba(255,201,60,.25); padding: 10px max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); transform: translateY(105%); transition: transform .28s cubic-bezier(.2,.9,.3,1); touch-action: pan-y; text-align: right; }
+  .scr-pan { position: absolute; z-index: 5; inset-inline: 0; bottom: 0; max-height: 72%; overflow-y: auto; background: rgb(16,11,12); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 40px -10px #000, inset 0 1px 0 rgba(255,201,60,.25); padding: 10px max(14px, var(--sr)) max(18px, var(--sb)) max(14px, var(--sl)); transform: translateY(105%); transition: transform .28s cubic-bezier(.2,.9,.3,1); touch-action: pan-y; text-align: right; }
   .scr-pan.on { transform: none; }
   .scr-pan .grab { width: 44px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.2); margin: 0 auto 10px; cursor: grab; }
   .scr-pan h3 { margin: 12px 0 8px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
@@ -1236,7 +1275,6 @@
   .scr-pan .pg button.open::after { content: ""; position: absolute; top: 6px; inset-inline-end: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
   .scr-pan .pg img, .scr-pan .pg .ph { width: 36px; height: 36px; border-radius: 10px; object-fit: contain; }
   .scr-pan .vrow { display: flex; align-items: center; gap: 10px; }
-  .scr-pan .vrow input { flex: 1; min-width: 0; accent-color: var(--red); height: 32px; }
   .scr-pan .vrow b { min-width: 34px; text-align: center; font-family: Rajdhani, system-ui, sans-serif; font-size: 18px; }
   .scr-pan .media { direction: ltr; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
   .scr-pan .media button { min-height: 46px; border-radius: 14px; background: var(--card2); color: #fff; display: grid; place-items: center; }
@@ -1247,11 +1285,11 @@
   .scr-pan .pg button:active { transform: scale(.94); }
   .scr-pan .pg button.going { box-shadow: inset 0 0 0 1.5px var(--gold); }
   .scrx video.on { animation: scrIn .7s cubic-bezier(.2,.9,.3,1) both; }
-  .scrx .top, .scrx .dock { position: absolute; left: 0; right: 0; z-index: 3; display: flex; align-items: center; gap: 8px; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left)); transition: opacity .25s, transform .25s; }
+  .scrx .top, .scrx .dock { position: absolute; left: 0; right: 0; z-index: 3; display: flex; align-items: center; gap: 8px; padding: max(10px, var(--st)) max(12px, var(--sr)) 10px max(12px, var(--sl)); transition: opacity .25s, transform .25s; }
   .scrx .top { top: 0; background: linear-gradient(rgba(0,0,0,.75), transparent); }
-  .scrx .dock { bottom: 0; justify-content: center; padding-top: 14px; padding-bottom: max(12px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(0,0,0,.8)); }
-  .scrx.clean .top { opacity: 0; transform: translateY(-12px); pointer-events: none; }
-  .scrx.clean .dock { opacity: 0; transform: translateY(12px); pointer-events: none; }
+  .scrx .dock { bottom: 0; justify-content: center; padding-top: 14px; padding-bottom: max(12px, var(--sb)); background: linear-gradient(transparent, rgba(0,0,0,.8)); }
+  .scrx.clean:not(.up) .top { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+  .scrx.clean:not(.up) .dock { opacity: 0; transform: translateY(12px); pointer-events: none; }
   .scrx .live { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; }
   .scrx .live i { width: 9px; height: 9px; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 8px #ff3b30; animation: scrDot 1.6s ease-in-out infinite; }
   @keyframes scrDot { 50% { opacity: .4; } }
@@ -1259,6 +1297,7 @@
   .scrx .st.bad { color: var(--gold); }
   .scrx .x { flex-shrink: 0; }
   .scrx .tool { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 62px; padding: 8px 6px 6px; border-radius: 16px; background: rgba(30,22,23,.85); color: #fff; font-size: 11.5px; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .scrx .tool[hidden] { display: none; }
   .scrx .tool svg { width: 22px; height: 22px; }
   .scrx .tool.on { color: var(--gold); box-shadow: inset 0 0 0 1.5px var(--gold); }
   .scrx .tool.snap { background: linear-gradient(#f2493a, #c92b21); }
@@ -1267,17 +1306,11 @@
   .scrx .tool.rec .rn { font-family: Rajdhani, system-ui, sans-serif; font-size: 13px; line-height: 1.2; }
   .scrx .tool.rec:not(.on) .rn { font-family: inherit; font-size: inherit; }
   @keyframes scrRec { 50% { box-shadow: 0 0 0 5px rgba(255,59,48,.15); } }
-  /* what to watch: the screens, then one program's window */
-  .scr-wins { display: flex; flex-direction: column; gap: 6px; }
-  .scr-wins button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 14px; background: var(--card2); color: #fff; text-align: right; box-shadow: inset 0 0 0 1.5px var(--line); }
-  .scr-wins button.on { box-shadow: inset 0 0 0 2px var(--gold); }
-  .scr-wins .ic { width: 34px; height: 34px; flex-shrink: 0; border-radius: 9px; object-fit: contain; display: grid; place-items: center; background: #0b0808; font-weight: 800; color: var(--gold); }
-  .scr-wins .ic svg { width: 20px; height: 20px; }
-  .scr-wins .t { display: flex; flex-direction: column; min-width: 0; line-height: 1.5; }
-  .scr-wins .t b { font-size: 13.5px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .scr-wins .t small { color: var(--dim); font-size: 11.5px; }
-  .scr-pan .scr-mons { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
-  .scr-pan .scr-mons button { color: #fff; }
+  /* under the picture the cards go sideways, one row */
+  .scr-pan .scr-src { display: flex; gap: 8px; overflow-x: auto; margin-inline: -14px; padding: 2px 14px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+  .scr-pan .scr-src::-webkit-scrollbar { display: none; }
+  .scr-pan .srcc { flex: 0 0 98px; }
+  .scr-pan .lot { font-family: Rajdhani, system-ui, sans-serif; direction: ltr; unicode-bidi: isolate; color: #fff; font-size: 14px; }
   /* an open program's own things: up front, small, big, watch it alone, close */
   .scr-pan .acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
   .scr-pan .acts button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border-radius: 14px; background: var(--card2); color: #fff; font-size: 12.5px; font-weight: 800; }
@@ -1308,15 +1341,8 @@
   .clipcard .t b { font-size: 14px; } .clipcard .t small { color: var(--dim); font-size: 12px; font-family: Rajdhani, system-ui, sans-serif; }
   .clipcard .go { flex-shrink: 0; min-height: 40px; padding: 0 16px; border-radius: 12px; font-weight: 800; color: #fff; background: linear-gradient(#f2493a, #c92b21); box-shadow: inset 0 -2px 0 rgba(0,0,0,.25); }
   .clipcard .no { flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: var(--card2); color: #fff; font-size: 18px; }
-  /* a phone held upright: the buttons in two rows of four, none cut at the edges */
-  @media (max-width: 560px) {
-    /* one row: the quality moved into «الشاشة», «كبّر» only where the phone can do it (never an iPhone) */
-    .scrx .dock { gap: 4px; justify-content: stretch; flex-wrap: nowrap; }
-    .scrx .dock .tool { flex: 1 1 0; min-width: 0; padding: 7px 1px 5px; font-size: 10.5px; border-radius: 14px; white-space: nowrap; }
-    .scrx .dock .tool svg { width: 20px; height: 20px; }
-  }
   /* every press shows at once (an iPhone doesn't buzz) */
-  .scrx .tool:active, .scr-pan .media button:active, .scr-wins button:active, .scr-mons button:active, .scr-pan .seg button:active, .clipcard button:active { transform: translateY(2px) scale(.96); }
+  .scrx .tool:active, .scr-pan .media button:active, .scr-pan .seg button:active, .clipcard button:active { transform: translateY(2px) scale(.96); }
   .scrx .st:empty, .scrx:not(.is-live) .live { display: none; }
   /* a sheet's top can be pulled down to put it away */
   .scr-pan .grab { position: relative; touch-action: none; }
@@ -1326,13 +1352,13 @@
   .scr-pan .media svg { width: 20px; height: 20px; }
   .scr-pan .vrow input:disabled { opacity: .4; }
   /* sideways: the sheets sit at the side, the picture stays in sight */
-  @media (orientation: landscape) and (max-height: 560px) {
-    .scr-pan { inset-inline: auto 0; top: calc(58px + env(safe-area-inset-top)); bottom: calc(76px + env(safe-area-inset-bottom)); width: min(420px, 52%); max-height: none; border-radius: 22px 0 0 22px; transform: translateX(105%); }
-    [dir="rtl"] .scr-pan { transform: translateX(-105%); }
-    .scr-pan.on, [dir="rtl"] .scr-pan.on { transform: none; }
-  }
+  .scrx:not(.up) .scr-pan { inset-inline: auto 0; top: calc(58px + var(--st)); bottom: calc(82px + var(--sb)); width: min(420px, 52%); max-height: none; border-radius: 22px 0 0 22px; transform: translateX(105%); }
+  [dir="rtl"] .scrx:not(.up) .scr-pan { transform: translateX(-105%); border-radius: 0 22px 22px 0; }
+  .scrx:not(.up) .scr-pan.on, [dir="rtl"] .scrx:not(.up) .scr-pan.on { transform: none; }
   .scrx .wait { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: rgba(255,255,255,.8); font-weight: 700; gap: 10px; align-content: center; z-index: 2; pointer-events: none; }
   .scrx .wait.hidden { display: none; }
+  .scrx .wait.stop { background: rgba(8,5,6,.86); }
+  .scrx .wait.stop .ring { display: none; }
   .scrx .wait span { white-space: pre-line; max-width: 320px; padding: 0 16px; line-height: 1.8; }
   .scrx .wait .ring { width: 44px; height: 44px; border-radius: 50%; border: 4px solid rgba(255,255,255,.12); border-top-color: var(--red); animation: spin 1s linear infinite; margin: 0 auto; }
   .scrx .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 4; }
@@ -1340,7 +1366,9 @@
   @keyframes scrFlash { 0% { opacity: .85; } 100% { opacity: 0; } }
   .scrx .zoomtag { position: absolute; z-index: 3; top: 50%; left: 50%; translate: -50% -50%; background: rgba(0,0,0,.65); border-radius: 12px; padding: 6px 12px; font-family: Rajdhani, system-ui, sans-serif; font-weight: 700; font-size: 20px; opacity: 0; transition: opacity .3s; pointer-events: none; direction: ltr; }
   .scrx .zoomtag.show { opacity: 1; }
-  .scrx .unmute { width: auto; padding: 0 24px; position: absolute; z-index: 3; bottom: 96px; left: 50%; translate: -50% 0; }
+  .scrx .unmute { position: absolute; z-index: 3; bottom: 92px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; color: #fff; font-weight: 800; font-size: 14px; background: rgba(14,10,10,.74); box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .scrx .unmute svg { width: 20px; height: 20px; color: var(--gold); }
+  .scrx.up .unmute { bottom: 10px; }
   @media (prefers-reduced-motion: reduce) { .mon-hero .glass img, .scrx video.on, .scrx .live i { animation: none; } }
   /* ===== the top (2026-12-22): one short row for the PC, then a tab's pages in one strip — what you came for starts at 130 px
      instead of 350 (the big banners and the two rows of tiles are gone; the tab bar already says where you are) ===== */
@@ -1897,17 +1925,11 @@
 
     <!-- 📊 the PC's state -->
     <div id="tab-screen" class="tab">
-      <div class="mon-hero"><div class="bez"><div class="glass" id="scrHero"></div><span class="tag chip" id="scrHeroTag" hidden></span></div><div class="stand"></div><div class="foot"></div></div>
+      <div class="mon-hero"><div class="bez"><button class="glass" id="scrHero" aria-label="شوف الشاشة"></button><span class="tag chip" id="scrHeroTag" hidden></span></div><div class="stand"></div><div class="foot"></div></div>
       <button id="scrGo" class="wide scr-go">شوف الشاشة</button>
-      <p class="hint" style="text-align:center;margin:8px 0 18px">تشوف شاشة البيسي حية بجوالك. تشوف بس، ما تتحكم فيها.</p>
-      <section id="scrPick" class="hidden">
-        <h2><span>أي شاشة؟</span></h2>
-        <div class="scr-mons" id="scrMons"></div>
-      </section>
-      <section>
-        <h2><span>أو برنامج واحد</span></h2>
-        <div class="scr-wins" id="scrWins"><p class="muted">نشوف البرامج المفتوحة…</p></div>
-        <p class="hint">تشوف برنامج واحد بس، يطلع أوضح على الجوال.</p>
+      <section id="scrPick">
+        <h2><span>أو اختر وش تشوف</span></h2>
+        <div class="scr-src" id="scrSrc"><p class="muted">نشوف وش مفتوح بالبيسي…</p></div>
       </section>
       <section>
         <h2><span>الوضوح</span></h2>
@@ -1915,6 +1937,7 @@
         <p class="hint" id="scrQHint"></p>
         <div class="setrow" style="padding:4px 2px;margin-top:6px"><div><b>صوت البيسي</b><small>تسمع صوت اللعبة أو الفيديو مع الصورة</small></div><button id="scrSound" class="sw" aria-label="صوت البيسي"></button></div>
       </section>
+      <p class="hint" style="text-align:center">تشوف بس، ما تتحكم بالماوس والكيبورد.</p>
     </div>
     <div id="tab-sounds" class="tab">
       <input id="sbpSearch" class="search" type="search" placeholder="دوّر على صوت…" dir="auto" autocomplete="off" />
@@ -2454,6 +2477,7 @@ const forget = (id, keepKey = false) => {
   if (localStorage.getItem(CUR) === id) localStorage.removeItem(CUR);
   try {
     localStorage.removeItem(LAST(id));
+    localStorage.removeItem(`nk-scr-pics:${id}`);
   } catch {}
   if (!keepKey) dropKey(id);
 };
@@ -2655,7 +2679,7 @@ const loadJsQR = () =>
     : new Promise((resolve, reject) => {
         const sc = document.createElement("script");
         // our own copy (jsQR 1.4.0, Apache-2.0, jsqr-LICENSE.txt next to it): nothing from another site runs on this page
-        sc.src = "jsqr.js?v=9e1006fdf8";
+        sc.src = "jsqr.js?v=f292c4467d";
         sc.onload = () => resolve(window.jsQR);
         sc.onerror = reject;
         document.head.appendChild(sc);
@@ -2949,6 +2973,7 @@ async function start() {
   fullPics.forEach((p) => URL.revokeObjectURL(p.url));
   fullPics.clear();
   limit = null;
+  globalThis.scrReset?.();
   // what this PC showed last time: at once, faded, until it answers
   showLast(s.id);
   const k = kk.key;
@@ -9611,10 +9636,11 @@ setInterval(() => document.visibilityState === "visible" && pendingByes(), 60e3)
 // a notification tapped: the page opens on its tab («الحالة» for "the RAM is full"…)
 
 // ---- «الشاشة»: the PC's screen on this phone, view only (owner's picks, 2026-10-30) ----
-// The tab: a little monitor showing the picked screen's latest picture, «شوف الشاشة», the screen to take (when there are
-// several), the quality and the PC's sound. The view: the screen fills the phone (it switches on like an old monitor), two
-// fingers zoom, a drag moves the zoomed picture, a double tap resets, a tap hides the tools; «صوّر» saves the picture on
-// this phone. Leaving the page stops it (no internet or PC work for a screen nobody looks at) and coming back starts it again.
+// The tab: a little monitor, «شوف الشاشة», and everything there is to watch as cards (each screen, each open program): one
+// press shows it. The view: held upright the picture is on top and everything you can do is right under it (made anew,
+// 2026-12-24); on its side — the phone turned, or «كبّر» (which turns the view itself where the phone can't) — the picture fills
+// the phone and the tools go away by themselves. Two fingers zoom, a double tap resets. Leaving the page stops it (nobody
+// looks = no internet, no PC work) unless it's in the small window, and coming back starts it again.
 const SCR = (() => {
   try {
     return { q: "auto", sound: true, id: null, ...JSON.parse(localStorage.getItem("nk-scr") || "{}") };
@@ -9634,8 +9660,9 @@ function paintScrPrefs() {
   $("scrQHint").textContent = SCR_Q_HINT[SCR.q] ?? "";
   $("scrSound").classList.toggle("on", SCR.sound);
 }
-function paintScrMons() {
-  const picked = scrScreens.find((s) => s.id === SCR.id) ?? scrScreens[0];
+const scrPicked = () => scrScreens.find((s) => s.id === SCR.id) ?? scrScreens[0];
+function paintScrTab() {
+  const picked = scrPicked();
   const hero = $("scrHero");
   hero.textContent = "";
   if (picked?.thumb) {
@@ -9644,94 +9671,97 @@ function paintScrMons() {
     img.alt = "";
     hero.append(img);
   }
-  $("scrPick").classList.toggle("hidden", scrScreens.length < 2);
-  $("scrHeroTag").hidden = !scrWin && (scrScreens.length < 2 || !picked);
-  if (scrWin) $("scrHeroTag").textContent = scrWin.title;
-  else if (picked) $("scrHeroTag").textContent = `الشاشة ${picked.n}`;
-  const box = $("scrMons");
-  box.textContent = "";
-  for (const s of scrScreens) {
-    const b = document.createElement("button");
-    b.className = s.id === picked?.id ? "on" : "";
-    if (s.thumb) {
-      const img = new Image();
-      img.src = s.thumb;
-      img.alt = "";
-      b.append(img);
-    } else b.append(Object.assign(document.createElement("span"), { className: "ph" }));
-    b.append(Object.assign(document.createElement("b"), { textContent: s.primary ? `الشاشة ${s.n} · الأساسية` : `الشاشة ${s.n}` }));
-    b.append(Object.assign(document.createElement("small"), { textContent: `${s.w}×${s.h}`, dir: "ltr" }));
-    b.addEventListener("click", () => {
-      buzz(8);
-      SCR.id = s.id;
-      scrWin = null;
-      keepScr();
-      paintScrMons();
-      paintWins();
-    });
-    box.append(b);
-  }
+  hero.insertAdjacentHTML("beforeend", '<span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg></span>');
+  $("scrHeroTag").hidden = scrScreens.length < 2 || !picked;
+  if (picked) $("scrHeroTag").textContent = `الشاشة ${picked.n}`;
+  $("scrSrc").innerHTML = scrSrcHtml();
 }
 async function loadScreens() {
   paintScrPrefs();
   const r = await cmd("scr.list", {}, 9000);
+  const go = $("scrGo");
   if (!r.ok) {
     // (an old NUKE GG on the PC: the big button says what to do instead of opening and shutting)
     if (r.error === "REMOTE_NOT_ALLOWED") {
-      $("scrGo").disabled = true;
-      $("scrGo").textContent = "حدّث NUKE GG بالبيسي أول";
+      go.disabled = true;
+      go.textContent = "حدّث NUKE GG بالبيسي أول";
+      scrWhy = "old";
+    } else {
+      // (the link was still coming up, or the PC is off: said, and asked again while the tab is open)
+      scrWhy = r.error === "PC_OFF" || r.error === "PHONE_OFFLINE" ? r.error : "fail";
+      setTimeout(() => tab === "screen" && !scrView && !scrScreens.length && void loadScreens(), 3000);
     }
-    // (the link was still coming up: asked again a moment later, while the tab is open)
-    else setTimeout(() => tab === "screen" && !scrScreens.length && void loadScreens(), 3000);
-    return;
+    return paintScrTab();
   }
-  scrScreens = (Array.isArray(r.data?.screens) ? r.data.screens : []).map((x) => ({ ...x, thumb: x.thumb || scrPics()[x.id] || null }));
+  // (the PC was updated meanwhile: the button works again without opening the page anew)
+  go.disabled = false;
+  go.textContent = "شوف الشاشة";
+  scrWhy = "";
+  const pics = scrPics();
+  scrScreens = (Array.isArray(r.data?.screens) ? r.data.screens : []).map((x) => ({ ...x, thumb: pics[x.id] || null }));
   if (SCR.id && !scrScreens.some((s) => s.id === SCR.id)) SCR.id = null;
-  paintScrMons();
+  paintScrTab();
   void loadWins();
 }
-// «برنامج واحد» (owner, 2026-10-30: «خليني اقدر احدد البرنامج الي ابي اشوفه»): one program's window instead of the whole screen.
-// For this visit only: a window's id is new each time its program opens.
-let scrWin = null; // { id: "window:<hwnd>:0", title, key }
-let scrWins = [];
-let scrWinsWhy = "";
+// one program's window instead of the whole screen (owner, 2026-10-30: «خليني اقدر احدد البرنامج الي ابي اشوفه»). For this visit
+// only: a window's id is new each time its program opens.
+let scrWin = null; // { id: "window:<hwnd>:0", title }
+let scrWins = null; // null = not asked yet
+let scrWhy = ""; // why there's nothing to show: an old PC, off, no internet
 const winIcons = new Map(); // a program's file → its picture (sent once)
-const MON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
 async function loadWins() {
   const r = await cmd("scr.windows", { known: [...winIcons.keys()] }, 9000);
-  scrWinsWhy = r.ok ? "" : r.error === "REMOTE_NOT_ALLOWED" ? "old" : "fail";
   if (r.ok) {
     scrWins = Array.isArray(r.data) ? r.data : [];
     for (const w of scrWins) if (w.icon && w.key) winIcons.set(w.key, w.icon);
-    if (scrWin && !scrWins.some((w) => w.id === scrWin.id)) scrWin = null;
-  }
-  paintWins();
+  } else scrWins ??= [];
+  paintScrTab();
   scrView?.el.dispatchEvent(new Event("scr-wins"));
+  return r.ok;
 }
-function winListHtml() {
-  const rows = scrWins.map((w) => {
-    const ic = winIcons.get(w.key);
-    const pic = ic ? `<img class="ic" src="${esc(ic)}" alt="" />` : `<span class="ic" dir="auto">${esc(String(w.title || "?").trim().charAt(0))}</span>`;
-    return `<button data-win="${esc(w.id)}" class="${scrWin?.id === w.id ? "on" : ""}">${pic}<span class="t"><b dir="auto">${esc(w.title)}</b>${w.small ? "<small>مصغّر، نكبّره لك أول ما تختاره</small>" : ""}</span></button>`;
-  });
-  const empty = scrWinsWhy === "old" ? '<p class="note muted">حدّث NUKE GG بالبيسي عشان تختار برنامج واحد.</p>' : scrWinsWhy === "fail" ? '<p class="note muted">ما قدرنا نجيب البرامج. تأكد إن البيسي متصل.</p>' : !scrWins.length ? '<p class="note muted">ما فيه برامج مفتوحة على الشاشة الحين.</p>' : "";
-  return `<button data-win="" class="${scrWin ? "" : "on"}"><span class="ic">${MON_SVG}</span><span class="t"><b>الشاشة كاملة</b></span></button>${rows.join("")}${empty}`;
-}
-function paintWins() {
-  $("scrWins").innerHTML = winListHtml();
-  paintScrMons();
-}
-const pickWin = (id) => {
-  const w = scrWins.find((x) => x.id === id);
-  scrWin = w ? { id: w.id, title: w.title, key: w.key } : null;
+// (another PC: its own screens, programs and pictures)
+globalThis.scrReset = () => {
+  if (scrView) closeScreen();
+  scrScreens = [];
+  scrWins = null;
+  scrWin = null;
+  scrWhy = "";
+  $("scrGo").disabled = false;
+  $("scrGo").textContent = "شوف الشاشة";
+  paintScrTab();
 };
-$("scrWins").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-win]");
-  if (!b) return;
+/** the cards: each screen, then each open program; `live` = in the view (what's on the phone now is the picked one) */
+function scrSrcHtml(live = false) {
+  if (!scrScreens.length)
+    return `<p class="muted">${esc({ old: "حدّث NUKE GG بالبيسي عشان تشوف الشاشة من جوالك.", PC_OFF: ERR.PC_OFF, PHONE_OFFLINE: ERR.PHONE_OFFLINE }[scrWhy] ?? "نشوف وش مفتوح بالبيسي…")}</p>`;
+  const on = scrPicked()?.id;
+  const mons = scrScreens.map((s) => {
+    const name = scrScreens.length < 2 ? "الشاشة كاملة" : `الشاشة ${s.n}`;
+    return `<button class="srcc${s.id === on && !(live && scrWin) ? " on" : ""}" data-mon="${esc(s.id)}"><span class="mon">${s.thumb ? `<img src="${esc(s.thumb)}" alt="" />` : ""}<i>${scrScreens.length < 2 ? "" : Number(s.n) || ""}</i></span><b>${name}</b>${s.primary && scrScreens.length > 1 ? "<small>الأساسية</small>" : ""}</button>`;
+  });
+  const wins = (scrWins ?? []).map((w) => {
+    const pic = winIcons.get(w.key);
+    return `<button class="srcc${live && scrWin?.id === w.id ? " on" : ""}" data-win="${esc(w.id)}">${pic ? `<img class="pic" src="${esc(pic)}" alt="" />` : `<span class="pic" dir="auto">${esc(initials(w.title))}</span>`}<b dir="auto">${esc(w.title)}</b>${w.small ? "<small>مصغّر</small>" : ""}</button>`;
+  });
+  return mons.join("") + wins.join("") + (scrWins ? "" : '<p class="muted">نشوف البرامج المفتوحة…</p>');
+}
+/** a card pressed → true when it was one */
+function pickSrc(e) {
+  const b = e.target.closest("[data-mon],[data-win]");
+  if (!b) return false;
   buzz(8);
-  pickWin(b.dataset.win);
-  paintWins();
-});
+  if (b.dataset.mon) {
+    SCR.id = b.dataset.mon;
+    keepScr();
+    scrWin = null;
+  } else {
+    const w = (scrWins ?? []).find((x) => x.id === b.dataset.win);
+    if (!w) return false;
+    scrWin = { id: w.id, title: w.title };
+  }
+  return true;
+}
+$("scrSrc").addEventListener("click", (e) => !$("scrGo").disabled && pickSrc(e) && openScreen());
 $("scrQ").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
@@ -9746,7 +9776,8 @@ $("scrSound").addEventListener("click", () => {
   keepScr();
   paintScrPrefs();
 });
-$("scrGo").addEventListener("click", () => openScreen());
+$("scrGo").addEventListener("click", () => ((scrWin = null), openScreen()));
+$("scrHero").addEventListener("click", () => $("scrGo").click());
 
 let scrView = null; // the open view's own parts
 function openScreen() {
@@ -9754,25 +9785,23 @@ function openScreen() {
   buzz([12, 30, 12]);
   const el = document.createElement("div");
   el.className = "scrx";
-  el.innerHTML = `<div class="stage"><video playsinline autoplay muted></video><div class="wait"><div class="ring"></div><span>نشغّل الشاشة…</span></div><div class="flash"></div><div class="zoomtag"></div><img class="still" alt="" hidden /><div class="again hidden"><i class="spin"></i><span>نرجّع الصورة…</span></div></div>
+  el.innerHTML = `<div class="scrv"><div class="stage"><video playsinline autoplay muted></video><div class="wait"><div class="ring"></div><span>نشغّل الشاشة…</span></div><div class="flash"></div><div class="zoomtag"></div><img class="still" alt="" hidden /><div class="again hidden"><i class="spin"></i><span>نرجّع الصورة…</span></div><button class="bigger" data-do="wide" aria-label="كبّرها بالعرض"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
     <div class="scr-pan" id="scrPan"><div class="grab"></div>
-      <h3>برامجك <small>اضغط المفتوح وتشوف وش تسوي فيه</small></h3>
-      <input id="scrAppQ" class="search" placeholder="دوّر برنامج…" dir="auto" autocomplete="off" />
-      <div class="pg" id="scrApps"><p class="note">نجيب برامجك…</p></div>
-      <h3>الصوت</h3>
-      <div class="vrow"><button class="tool" data-pan="mute" style="min-width:52px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button><input type="range" min="0" max="100" step="1" id="scrVol" aria-label="صوت البيسي" dir="ltr" disabled><b id="scrVolN">–</b></div>
+      <div class="scr-tools"><button class="tool snap" data-do="snap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>صوّر</button><button class="tool rec" data-do="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/><circle cx="9" cy="12" r="2.2" fill="currentColor"/></svg><span class="rn">سجّل</span></button><button class="tool" data-do="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9.5 5 5M21 9.5l-5 5"/></svg><span class="sn">الصوت</span></button><button class="tool" data-do="pip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><rect x="12" y="11.5" width="7" height="5.5" rx="1" fill="currentColor"/></svg>نافذة صغيرة</button></div>
+      <h3>وش تبي تشوف؟</h3>
+      <div class="scr-src" id="scrViewSrc"></div>
+      <h3>صوت البيسي</h3>
+      <div class="vrow"><button class="tool" data-pan="mute" aria-label="اكتم البيسي" style="min-width:52px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="off" d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button><input type="range" min="0" max="100" step="1" id="scrVol" aria-label="صوت البيسي" dir="ltr" disabled><b id="scrVolN">–</b></div>
       <div class="media"><button data-pan="media.prev"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg>اللي قبل</button><button data-pan="media.play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5v14l9-7zM14 5h3v14h-3zM19.5 5h3v14h-3z"/></svg>شغّل ووقّف</button><button data-pan="media.next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg>الجاية</button></div>
+      <h3>افتح برنامج</h3>
+      <input id="scrAppQ" class="search" type="search" placeholder="دوّر برنامج…" dir="auto" autocomplete="off" />
+      <div class="pg" id="scrApps"><p class="note">نجيب برامجك…</p></div>
       <h3>صوت كل برنامج</h3>
       <div class="avs" id="scrAv"><p class="note">نجيب البرامج اللي فيها صوت…</p></div>
-      <p class="note">التحكم بالماوس والكيبورد من الجوال ما هو موجود. تقدر تفتح برامجك وتتحكم بالصوت من هنا.</p>
-    </div>
-    <div class="scr-pan" id="scrSrc"><div class="grab"></div>
-      <h3>وش تبي تشوف؟</h3>
-      <div class="srcmons"><div class="scr-mons" id="scrSrcMons"></div></div>
-      <div class="scr-wins" id="scrSrcWins"><p class="note">نشوف البرامج المفتوحة…</p></div>
       <h3>الوضوح</h3>
       <div class="seg" id="scrSrcQ"><button data-q="auto">تلقائي</button><button data-q="sharp">واضح</button><button data-q="max">الأعلى</button><button data-q="smooth">ناعم</button></div>
       <p class="note" id="scrSrcQHint"></p>
+      <p class="note" id="scrNow" hidden></p>
     </div>
     <div class="scr-pan" id="scrAct"><div class="grab"></div>
       <h3 id="scrActName" dir="auto"></h3>
@@ -9788,31 +9817,59 @@ function openScreen() {
       </div>
     </div>
     <div class="top"><span class="live"><i></i>مباشر</span><span class="st"></span><button class="x" aria-label="سكّر">×</button></div>
-    <div class="dock">
-      <button class="tool snap" data-do="snap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>صوّر</button>
-      <button class="tool rec" data-do="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/><circle cx="9" cy="12" r="2.2" fill="currentColor"/></svg><span class="rn">سجّل</span></button>
-      <button class="tool" data-do="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>الصوت</button>
-      <button class="tool" data-do="mon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="9" rx="1.5"/><rect x="9" y="11" width="13" height="9" rx="1.5"/></svg><span class="mn"></span></button>
+    <div class="dock"><button class="tool snap" data-do="snap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>صوّر</button><button class="tool rec" data-do="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/><circle cx="9" cy="12" r="2.2" fill="currentColor"/></svg><span class="rn">سجّل</span></button><button class="tool" data-do="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9.5 5 5M21 9.5l-5 5"/></svg><span class="sn">الصوت</span></button><button class="tool" data-do="pip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><rect x="12" y="11.5" width="7" height="5.5" rx="1" fill="currentColor"/></svg>نافذة صغيرة</button>
       <button class="tool" data-do="pan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>لوحة</button>
       <button class="tool" data-do="fill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg><span class="fn">املأ</span></button>
-      <button class="tool" data-do="full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>كبّر</button>
-    </div>`;
+      <button class="tool" data-do="wide" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>صغّر</button>
+    </div></div>`;
   document.body.append(el);
   const v = el.querySelector("video");
-  const V = { el, v, pc: null, live: false, want: true, tries: 0, timer: null, look: null, z: { s: 1, x: 0, y: 0 } };
+  const box = el.querySelector(".scrv"), pan = el.querySelector("#scrPan");
+  const V = { el, v, pc: null, live: false, want: true, tries: 0, timer: null, look: null, z: { s: 1, x: 0, y: 0 }, wide: false, up: true, turn: false };
+  // (inside the press that opened it: an iPhone lets this video play the PC's sound later without asking for another press)
+  v.muted = false;
+  v.play().catch(() => {});
+  v.muted = true;
   scrView = V;
   const Q_NAME = { auto: "تلقائي", sharp: "واضح", max: "الأعلى", smooth: "ناعم" };
+  const each = (what, fn) => el.querySelectorAll(`[data-do="${what}"]`).forEach(fn);
+  const soundIcon = (b, on) => ((b.querySelector(".wave").style.display = on ? "" : "none"), (b.querySelector(".off").style.display = on ? "none" : ""));
   const paintTools = () => {
-    el.querySelector('[data-do="sound"]').classList.toggle("on", SCR.sound);
-    el.querySelector('[data-do="sound"] .wave').style.opacity = SCR.sound ? "1" : ".2";
-    // (what you watch: a screen, or one program — the panel picks)
-    const cur = scrScreens.find((s) => s.id === SCR.id) ?? scrScreens[0];
-    el.querySelector(".mn").textContent = scrWin ? "برنامج" : cur && scrScreens.length > 1 ? `الشاشة ${cur.n}` : "الشاشة";
-    el.querySelector('[data-do="mon"]').classList.toggle("on", Boolean(scrWin));
-    el.classList.toggle("fill", Boolean(SCR.fill));
+    each("sound", (b) => {
+      soundIcon(b, SCR.sound);
+      b.querySelector(".sn").textContent = SCR.sound ? "الصوت" : "مكتوم";
+    });
+    each("pip", (b) => ((b.hidden = !canPip()), b.classList.toggle("on", inPip())));
+    each("wide", (b) => b.closest(".dock") && (b.hidden = !V.wide));
+    el.classList.toggle("fill", Boolean(SCR.fill) && !V.up);
     el.querySelector('[data-do="fill"]').classList.toggle("on", Boolean(SCR.fill));
     el.querySelector(".fn").textContent = SCR.fill ? "كاملة" : "املأ";
   };
+  // ---- the small window over the phone's other apps (picture in picture), where the phone has it ----
+  const canPip = () => Boolean((document.pictureInPictureEnabled && v.requestPictureInPicture) || v.webkitSupportsPresentationMode?.("picture-in-picture"));
+  const inPip = () => document.pictureInPictureElement === v || v.webkitPresentationMode === "picture-in-picture";
+  V.inPip = inPip;
+  async function flipPip() {
+    if (!el.classList.contains("is-live")) return toast("لحظة، الصورة ما وصلت للحين", true);
+    try {
+      if (inPip()) document.pictureInPictureElement ? await document.exitPictureInPicture() : v.webkitSetPresentationMode("inline");
+      else {
+        if (document.pictureInPictureEnabled && v.requestPictureInPicture) await v.requestPictureInPicture();
+        else v.webkitSetPresentationMode("picture-in-picture");
+        toast("افتح أي تطبيق، والشاشة تبقى قدامك");
+      }
+    } catch {
+      toast("جوالك ما فتح النافذة الصغيرة هالمرة", true);
+    }
+    paintTools();
+  }
+  for (const k of ["enterpictureinpicture", "leavepictureinpicture", "webkitpresentationmodechanged"])
+    v.addEventListener(k, () => {
+      if (scrView !== V) return;
+      paintTools();
+      // (closed from outside the page: nobody looks any more)
+      if (!inPip() && document.hidden) document.dispatchEvent(new Event("visibilitychange"));
+    });
   const say = (t, bad = false) => {
     const st = el.querySelector(".st");
     st.textContent = t;
@@ -9848,10 +9905,10 @@ function openScreen() {
   const waitShow = (t) => {
     const w = el.querySelector(".wait");
     w.classList.toggle("hidden", !t);
+    w.classList.remove("stop");
     if (t) w.querySelector("span").textContent = t;
   };
   paintTools();
-  el.querySelector('[data-do="full"]').hidden = !document.fullscreenEnabled;
   // live or not: «مباشر» only while the picture really comes
   // (the class — «مباشر» on screen — only once a picture really arrived: a link the PC answered can still bring nothing)
   const setLive = (on) => {
@@ -9863,14 +9920,91 @@ function openScreen() {
   const waitTap = (text) => {
     waitShow(text);
     const w = el.querySelector(".wait");
+    w.classList.add("stop"); // (nothing is on its way: no ring turning, and the words stand clear of the last picture)
+    say("مو واصل", true);
     w.style.pointerEvents = "auto";
     w.onclick = () => {
+      say("نرجّعه…", true);
       w.style.pointerEvents = "none";
       w.onclick = null;
       V.tries = 0;
       void connect();
     };
   };
+  // the PC is off or its NUKE GG closed: asked quietly every 6 s for ten minutes, so the picture is back by itself as it says
+  const waitPc = (text, left = 100) => {
+    if (text) waitTap(text);
+    clearTimeout(V.timer);
+    if (left)
+      V.timer = setTimeout(async () => {
+        const gen = V.gen, r = document.hidden ? null : await cmd("cam.ice", {}, 5000);
+        if (gen !== V.gen || !V.want || scrView !== V) return;
+        r?.ok ? V.online() : waitPc(null, left - 1);
+      }, 6000);
+  };
+  // (the phone's internet is back: no tap needed)
+  V.online = () => el.querySelector(".wait").onclick?.();
+  addEventListener("online", V.online);
+
+  // ---- upright or on its side ----
+  // On its side = the phone turned, or «كبّر»: Android goes full screen and turns; a phone that can't (every iPhone, a locked
+  // one) gets the view itself turned a quarter. `local`: a finger's place inside the turned view.
+  const local = (e) => (V.turn ? { x: e.clientY, y: innerWidth - e.clientX } : { x: e.clientX, y: e.clientY });
+  function layout() {
+    const W = innerWidth, H = Math.round(window.visualViewport?.height ?? innerHeight);
+    const tall = innerWidth < innerHeight;
+    // (turned by hand and back: upright again)
+    if (!tall) V.beenWide = true;
+    else if (V.beenWide && !document.fullscreenElement) (V.beenWide = false), (V.wide = false);
+    const up = tall && !V.wide;
+    if (up !== V.up) {
+      V.up = up;
+      V.panShutAll?.();
+      V.z = { s: 1, x: 0, y: 0 };
+      v.style.transform = "";
+    }
+    V.turn = tall && V.wide;
+    el.classList.toggle("up", up);
+    if (up) el.classList.remove("clean");
+    el.classList.toggle("turn", V.turn);
+    document.body.classList.toggle("scr-turned", V.turn);
+    box.style.width = V.turn ? `${H}px` : "";
+    box.style.height = V.turn ? `${W}px` : "";
+    box.style.transform = V.turn ? `translateX(${W}px) rotate(90deg)` : "";
+    // the picture at its own shape, never more than half the phone
+    const shape = v.videoWidth && v.videoHeight ? v.videoHeight / v.videoWidth : 9 / 16;
+    el.style.setProperty("--pic", `${Math.round(Math.min(W * shape, innerHeight * 0.5))}px`);
+    paintTools();
+    rest();
+  }
+  async function setWide(on) {
+    V.wide = on;
+    try {
+      if (on && document.fullscreenEnabled) {
+        // (the whole page, not the view alone: messages, questions and the clip's card live outside it and used to be hidden)
+        await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+        await screen.orientation?.lock?.("landscape");
+      } else if (!on && document.fullscreenElement) {
+        screen.orientation?.unlock?.();
+        await document.exitFullscreen();
+      }
+    } catch {}
+    if (scrView === V) layout();
+  }
+  V.setWide = setWide;
+  const offFull = () => {
+    if (scrView !== V || document.fullscreenElement || !V.wide || !document.fullscreenEnabled) return;
+    V.wide = false;
+    layout();
+  };
+  document.addEventListener("fullscreenchange", offFull);
+  // on its side the tools leave the picture alone after a moment; a tap brings them back
+  function rest() {
+    clearTimeout(V.restT);
+    if (V.up) return;
+    V.restT = setTimeout(() => !V.up && !V.rec && el.classList.contains("is-live") && !el.querySelector(".scr-pan.on") && !el.querySelector(".unmute") && el.classList.add("clean"), 4000);
+  }
+  v.addEventListener("resize", layout); // (the picture's shape changed: another screen, a program made bigger)
 
   async function connect() {
     clearTimeout(V.timer);
@@ -9900,12 +10034,15 @@ function openScreen() {
       if (!ir.ok && (ir.error === "PC_OFF" || ir.error === "PHONE_OFFLINE")) {
         clearTimeout(V.slowT);
         backShow(false);
-        return waitTap(`${ERR[ir.error]}\nاضغط هنا وجرّب مرة ثانية.`);
+        return waitPc(`${ERR[ir.error]}\nاضغط هنا وجرّب مرة ثانية.`);
       }
-      // (the first try and the PC didn't answer at all: said now, not after minutes of quiet retries)
-      if (!ir.ok && ir.error === "TIMEOUT" && !V.seen) {
+      // (the PC didn't answer at all: said now on the first try, on the third one when a picture was there — its NUKE GG closed
+      // mid-view used to keep «نرجّع الصورة» turning for three minutes, each try waiting 25 s more for nothing)
+      if (!ir.ok && ir.error === "TIMEOUT") {
+        if (V.seen && V.tries < 3) return lost();
         clearTimeout(V.slowT);
-        return waitTap("البيسي ما رد. تأكد إنه شغّال وإن NUKE GG مفتوح عليه.\nاضغط هنا وجرّب مرة ثانية.");
+        backShow(false);
+        return waitPc("البيسي ما رد. تأكد إنه شغّال وإن NUKE GG مفتوح عليه.\nاضغط هنا وجرّب مرة ثانية.");
       }
       const ice = ir.ok && Array.isArray(ir.data?.ice) ? ir.data.ice : [];
       pc = new RTCPeerConnection({ iceServers: [...RTC_ICE, ...ice] });
@@ -9924,7 +10061,8 @@ function openScreen() {
         if (st === "failed" || st === "closed") lost();
         else if (st === "disconnected") {
           backShow(true);
-          V.timer = setTimeout(() => pc === V.pc && pc.connectionState !== "connected" && lost(), 10000);
+          clearTimeout(V.timer);
+          V.timer = setTimeout(() => pc === V.pc && pc.connectionState !== "connected" && lost(), 8000);
         } else if (st === "connected") {
           clearTimeout(V.timer);
           backShow(false);
@@ -9934,17 +10072,17 @@ function openScreen() {
       await pc.setLocalDescription(await pc.createOffer());
       await gathered;
       if (stale()) return void pc.close();
-      const r = await cmd("scr.start", { sdp: pc.localDescription.sdp, id: SCR.id, win: scrWin?.id ?? null, q: SCR.q, sound: SCR.sound }, 25000);
+      const r = await cmd("scr.start", { sdp: pc.localDescription.sdp, id: SCR.id, win: scrWin?.id ?? null, q: SCR.q, sound: SCR.sound, again: Boolean(V.seen && V.tries) }, 25000);
       if (stale()) {
         pc.close();
         // (the view closed meanwhile: the PC must not keep streaming to nobody; a newer try replaces this one by itself)
-        if (r.ok && (!V.want || scrView !== V)) void cmd("scr.stop", {}, 5000);
+        if (r.ok && (!V.want || scrView !== V)) void cmd("scr.stop", { run: r.data?.run }, 5000);
         return;
       }
       if (!r.ok) throw new Error(r.error || "fail");
       await pc.setRemoteDescription({ type: "answer", sdp: r.data.sdp });
       if (stale()) return void pc.close();
-      V.sid = r.data.id ?? V.sid;
+      V.sid = r.data.win ? null : r.data.id; // (a program alone isn't the screen's picture)
       setLive(true);
       clearTimeout(V.slowT);
       V.tries = 0;
@@ -9957,7 +10095,9 @@ function openScreen() {
       V.seen = true;
       // sound needs the phone's say-so: unmuted when allowed, else a button asks for one tap
       v.muted = !SCR.sound;
+      el.querySelector(".unmute")?.remove();
       v.play().catch(() => {
+        if (gen !== V.gen) return;
         v.muted = true;
         v.play().catch(() => {});
         if (SCR.sound) askUnmute();
@@ -9968,6 +10108,8 @@ function openScreen() {
         clearTimeout(V.noPicT);
         el.classList.add("is-live");
         waitShow(null);
+        layout();
+        if (!V.panned) (V.panned = true), void loadPan();
       };
       // (any of these: the frame callback doesn't fire on a page the phone isn't drawing)
       v.requestVideoFrameCallback?.(shown);
@@ -9977,7 +10119,8 @@ function openScreen() {
       clearTimeout(V.noPicT);
       V.noPicT = setTimeout(() => {
         if (gen !== V.gen || el.classList.contains("is-live")) return;
-        if (V.seen && !still.hidden) return void say("نرجّعه…", true);
+        // (the link is up but brings nothing: a fresh one — the frozen picture used to stay there for good, looking live)
+        if (!still.hidden) return lost();
         waitTap("الصورة ما وصلت. اضغط هنا وجرّب مرة ثانية.");
       }, 10000);
       void keepScreenAwake();
@@ -9992,12 +10135,13 @@ function openScreen() {
       if (stale()) return;
       const m = err?.message;
       if (m === "REMOTE_NOT_ALLOWED") return closeScreen("حدّث NUKE GG بالبيسي عشان تشوف الشاشة من جوالك.");
+      if (m === "SCR_STOPPED") return closeScreen("وقّفوا المشاهدة من البيسي.");
       if (m === "SCR_FULL") return closeScreen("فيه جوالين يشوفون الشاشة الحين. وقّف واحد وجرّب.");
       // the program you watched closed: the whole screen instead
       if (m === "SCR_GONE" && scrWin) {
         toast(`${scrWin.title} تسكّر، رجعنا للشاشة كاملة`, true);
         scrWin = null;
-        paintTools();
+        void loadWins();
         V.tries = 0;
         return void connect();
       }
@@ -10047,18 +10191,22 @@ function openScreen() {
     if (sa.ok && sa.data?.stoppedByPc) return closeScreen("وقّفوا المشاهدة من البيسي.");
     if (sa.ok && sa.data && !sa.data.live && V.live) return lost();
     const k = st.ok ? st.data?.kind : null;
-    say(k === "lan" ? "واي فاي البيت" : k === "relay" || k === "net" ? "من برّا البيت" : "");
+    say(k === "lan" ? "واي فاي البيت" : k === "relay" || k === "net" ? "عن طريق النت" : "");
+    const now = el.querySelector("#scrNow"), d = st.ok ? st.data : null;
+    now.hidden = !(d?.w && d?.h);
+    if (!now.hidden) now.innerHTML = `يوصلك الحين <span class="lot">${Number(d.w)}×${Number(d.h)}</span>${d.kbps > 50 ? `، ويسحب <span class="lot">${(d.kbps / 1000).toFixed(1)}</span> ميجا بالثانية` : ""}`;
   }
   function askUnmute() {
     if (el.querySelector(".unmute")) return;
     const b = document.createElement("button");
-    b.className = "wide unmute";
-    b.textContent = "شغّل الصوت";
+    b.className = "unmute";
+    b.innerHTML = `${AV_ON}<span>شغّل الصوت</span>`;
     b.addEventListener("click", (e) => {
       e.stopPropagation();
       v.muted = false;
       v.play().catch(() => {});
       b.remove();
+      rest();
     });
     el.querySelector(".stage").append(b);
   }
@@ -10066,7 +10214,7 @@ function openScreen() {
   // ---- zoom with two fingers, move with one while zoomed, double tap resets, a tap hides the tools ----
   const stage = el.querySelector(".stage");
   const pts = new Map();
-  let pinch = null, pan = null, tapAt = 0, moved = false;
+  let pinch = null, drag = null, tapAt = 0, moved = false;
   const apply = () => {
     const z = V.z;
     const W = stage.clientWidth, H = stage.clientHeight;
@@ -10090,42 +10238,48 @@ function openScreen() {
     t._h = setTimeout(() => t.classList.remove("show"), 700);
   };
   stage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button")) return;
     stage.setPointerCapture?.(e.pointerId);
-    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    moved = false;
+    const p0 = local(e);
+    pts.set(e.pointerId, p0);
+    // (a second finger, or a finger lifted from a pinch, is never a tap)
+    if (pts.size === 1) moved = false;
     if (pts.size === 2) {
       el.style.transform = "";
       el.style.opacity = "";
       const [a, b] = [...pts.values()];
       pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: V.z.s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, x: V.z.x, y: V.z.y };
-      pan = null;
-    } else if (pts.size === 1) pan = { x: e.clientX, y: e.clientY, zx: V.z.x, zy: V.z.y };
+      drag = null;
+    } else if (pts.size === 1) drag = { x: p0.x, y: p0.y, zx: V.z.x, zy: V.z.y };
+    if (pts.size > 1) moved = true;
   });
   stage.addEventListener("pointermove", (e) => {
     if (!pts.has(e.pointerId)) return;
-    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const p = local(e);
+    pts.set(e.pointerId, p);
     if (pinch && pts.size === 2) {
       const [a, b] = [...pts.values()];
-      const s = Math.max(1, Math.min(5, (pinch.s * Math.hypot(a.x - b.x, a.y - b.y)) / pinch.d));
-      const r = stage.getBoundingClientRect();
+      const s = Math.max(1, Math.min(5, (pinch.s * Math.hypot(a.x - b.x, a.y - b.y)) / Math.max(1, pinch.d)));
+      const r = V.turn ? { left: 0, top: 0 } : stage.getBoundingClientRect();
       const cx = pinch.cx - r.left, cy = pinch.cy - r.top;
       V.z.x = cx - ((cx - pinch.x) * s) / pinch.s;
       V.z.y = cy - ((cy - pinch.y) * s) / pinch.s;
       V.z.s = s;
       apply();
       zoomTag();
-      moved = true;
-    } else if (pan && V.z.s > 1) {
-      V.z.x = pan.zx + (e.clientX - pan.x);
-      V.z.y = pan.zy + (e.clientY - pan.y);
-      if (Math.abs(e.clientX - pan.x) + Math.abs(e.clientY - pan.y) > 6) moved = true;
+    } else if (drag && V.z.s > 1) {
+      V.z.x = drag.zx + (p.x - drag.x);
+      V.z.y = drag.zy + (p.y - drag.y);
+      if (Math.abs(p.x - drag.x) + Math.abs(p.y - drag.y) > 6) moved = true;
       apply();
-    } else if (pan) {
-      const dx = e.clientX - pan.x, dy = e.clientY - pan.y;
+    } else if (drag) {
+      const dx = p.x - drag.x, dy = p.y - drag.y;
       if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
-      // not zoomed: a finger pulled down takes the view with it; far enough, it closes (owner: «اسحب اصبعي تحت ارجع»)
-      if (pan.pull || (dy > 14 && dy > Math.abs(dx) * 1.4)) {
-        pan.pull = true;
+      // not zoomed: a finger pulled down takes the view with it; far enough, it closes (owner: «اسحب اصبعي تحت ارجع») —
+      // or, turned on its side by «كبّر», goes back upright
+      if (drag.pull || (dy > 14 && dy > Math.abs(dx) * 1.4)) {
+        drag.pull = true;
+        if (V.turn) return;
         const d = Math.max(0, dy);
         el.style.transition = "none";
         el.style.transform = `translateY(${Math.round(d * 0.7)}px)`;
@@ -10134,23 +10288,33 @@ function openScreen() {
     }
   });
   const up = (e) => {
-    pts.delete(e.pointerId);
+    if (!pts.delete(e.pointerId)) return;
     if (pts.size < 2) pinch = null;
-    if (pts.size) return;
-    const pulled = pan?.pull ? e.clientY - pan.y : null;
-    pan = null;
+    if (pts.size) {
+      // (one finger left after a pinch: it goes on moving the picture from where it is)
+      const [p] = [...pts.values()];
+      drag = V.z.s > 1 ? { x: p.x, y: p.y, zx: V.z.x, zy: V.z.y } : null;
+      return;
+    }
+    const pulled = drag?.pull ? local(e).y - drag.y : null;
+    drag = null;
     if (pulled != null) {
-      if (e.type === "pointerup" && pulled > 120) return void (buzz(10), closeScreen());
+      const far = e.type === "pointerup" && pulled > (V.turn ? 70 : 120);
+      if (far && V.turn) return void (buzz(10), setWide(false));
+      if (far) return void (buzz(10), closeScreen());
       el.style.transition = "transform .25s, opacity .25s";
       el.style.transform = "";
       el.style.opacity = "";
       return;
     }
-    if (moved || e.target.closest("button")) return;
+    if (moved || e.type !== "pointerup" || e.target.closest("button")) return;
     const now = performance.now();
     if (now - tapAt < 300) {
       clearTimeout(V.tapT);
-      V.z = { s: 1, x: 0, y: 0 };
+      // two taps: in where the finger is, and back out
+      const p = local(e), r = V.turn ? { left: 0, top: 0 } : stage.getBoundingClientRect();
+      const cx = p.x - r.left, cy = p.y - r.top;
+      V.z = V.z.s > 1 ? { s: 1, x: 0, y: 0 } : { s: 2.2, x: cx - cx * 2.2, y: cy - cy * 2.2 };
       v.style.transition = "transform .25s";
       apply();
       setTimeout(() => (v.style.transition = ""), 260);
@@ -10160,9 +10324,18 @@ function openScreen() {
     tapAt = now;
     const openPanel = el.querySelector(".scr-pan.on");
     if (openPanel) return panShut(openPanel);
-    V.tapT = setTimeout(() => el.classList.toggle("clean"), 300);
+    if (V.up) return;
+    V.tapT = setTimeout(() => {
+      el.classList.toggle("clean");
+      rest();
+    }, 300);
   };
+  // (only a real turn starts the zoom again: Android's keyboard changes the height alone)
+  let wasW = innerWidth;
   const onTurn = () => {
+    layout();
+    if (innerWidth === wasW) return apply();
+    wasW = innerWidth;
     V.z = { s: 1, x: 0, y: 0 };
     apply();
   };
@@ -10174,6 +10347,7 @@ function openScreen() {
     if (!vv || scrView !== V) return;
     el.style.top = `${Math.round(vv.offsetTop)}px`;
     el.style.height = `${Math.round(vv.height)}px`;
+    if (V.turn) layout();
   };
   vv?.addEventListener("resize", glue);
   vv?.addEventListener("scroll", glue);
@@ -10182,6 +10356,8 @@ function openScreen() {
   const unpan = () => (setTimeout(glue, 60), setTimeout(glue, 400));
   el.addEventListener("focusout", unpan);
   V.offTurn = () => {
+    document.removeEventListener("fullscreenchange", offFull);
+    document.body.classList.remove("scr-turned");
     removeEventListener("resize", onTurn);
     vv?.removeEventListener("resize", glue);
     vv?.removeEventListener("scroll", glue);
@@ -10196,6 +10372,7 @@ function openScreen() {
     if (!p?.classList.contains("on")) return;
     p.classList.remove("on");
     p.style.transform = "";
+    rest();
   };
   const panShow = (p) => {
     el.querySelectorAll(".scr-pan.on").forEach((x) => x !== p && panShut(x));
@@ -10207,17 +10384,17 @@ function openScreen() {
     const sheet = g.closest(".scr-pan");
     let y0 = null;
     g.addEventListener("pointerdown", (e) => {
-      y0 = e.clientY;
+      y0 = local(e).y;
       g.setPointerCapture?.(e.pointerId);
       sheet.style.transition = "none";
     });
     g.addEventListener("pointermove", (e) => {
       if (y0 == null) return;
-      sheet.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`;
+      sheet.style.transform = `translateY(${Math.max(0, local(e).y - y0)}px)`;
     });
     const done = (e) => {
       if (y0 == null) return;
-      const dy = e.clientY - y0;
+      const dy = local(e).y - y0;
       y0 = null;
       sheet.style.transition = "";
       sheet.style.transform = "";
@@ -10229,49 +10406,39 @@ function openScreen() {
 
   // ---- the tools ----
   el.querySelector(".x").addEventListener("click", () => closeScreen());
-  el.querySelector(".dock").addEventListener("click", async (e) => {
-    const b = e.target.closest("button");
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-do]");
     if (!b) return;
     buzz(8);
+    rest();
     const what = b.dataset.do;
     if (what === "snap") return snap();
     if (what === "rec") return V.rec ? recStop() : recStart();
-    if (what === "pan") return void openPan();
-    if (what === "mon") return void openSrc();
+    if (what === "pip") return void flipPip();
+    if (what === "wide") return void setWide(!V.wide);
+    if (what === "pan") return pan.classList.contains("on") ? panShut(pan) : ((pan.scrollTop = 0), panShow(pan), void loadPan());
     if (what === "fill") {
       SCR.fill = !SCR.fill;
-      keepScr();
       V.z = { s: 1, x: 0, y: 0 };
+      paintTools();
       apply();
     }
     if (what === "sound") {
       SCR.sound = !SCR.sound;
-      keepScr();
       v.muted = !SCR.sound;
-      if (SCR.sound) v.play().catch(() => askUnmute());
+      el.querySelector(".unmute")?.remove();
+      if (SCR.sound) v.play().catch(() => ((v.muted = true), v.play().catch(() => {}), askUnmute()));
       void cmd("scr.set", { q: SCR.q, sound: SCR.sound }, 6000);
-    } else if (what === "q") {
-      SCR.q = { auto: "sharp", sharp: "max", max: "smooth", smooth: "auto" }[SCR.q] ?? "auto";
-      keepScr();
-      void cmd("scr.set", { q: SCR.q, sound: SCR.sound }, 6000);
-      toast(`الوضوح: ${Q_NAME[SCR.q]}`);
-    } else if (what === "full") {
-      try {
-        if (document.fullscreenElement) await document.exitFullscreen();
-        else await el.requestFullscreen({ navigationUI: "hide" });
-        await screen.orientation?.lock?.("landscape").catch(() => {});
-      } catch {
-        toast("لفّ جوالك بالعرض عشان تكبر الشاشة");
-      }
     }
+    keepScr();
     paintTools();
     paintScrPrefs();
   });
-  // «لوحة» (owner, 2026-10-30: «ابي لوحه تحكم… افتح تطبيقات منها»): the things the phone already does, in reach of the screen
-  async function openPan() {
-    const pan = el.querySelector("#scrPan");
-    panShow(pan);
-    // the sound at once; the programs as soon as the PC has read its Start menu (a few seconds the first time)
+  // everything under the picture («لوحة» on its side): what to watch, the volume, his programs, each program's sound
+  const panSeenNow = () => V.up || pan.classList.contains("on");
+  async function loadPan() {
+    paintSrc();
+    void loadWins();
     void cmd("vol.get", {}, 6000).then((r) => r.ok && paintPanVol(r.data));
     void loadPanAv();
     paintPanApps(true);
@@ -10279,8 +10446,10 @@ function openScreen() {
     try {
       await loadRunning();
     } catch {}
-    paintPanApps();
+    if (scrView === V) paintPanApps();
   }
+  // (what's open on the PC changes while you watch: looked at again now and then, only while it's in sight)
+  V.winT = setInterval(() => V.live && !document.hidden && panSeenNow() && void loadWins(), 15000);
   // the PC's first read of its Start menu takes a few seconds: asked as soon as the view opens, again while it's still reading
   let panLoad = null;
   const panApps = () =>
@@ -10290,11 +10459,10 @@ function openScreen() {
           await loadApps();
         } catch {}
         if (!allApps && !canAll) await new Promise((r) => setTimeout(r, 2500));
-        if (!allApps && el.querySelector("#scrPan").classList.contains("on")) paintPanApps(true);
+        if (!allApps && scrView === V && panSeenNow()) paintPanApps(true);
       }
       panLoad = null;
     })());
-  void panApps();
   // every program on the PC (owner, 2026-10-30: «مافي الا برنامج واحد، ابي كل البرامج»): the ones he picked, the starred,
   // the open ones, then the whole Start menu; a search on top; the pictures fetched as they scroll into sight
   let panQ = "";
@@ -10304,7 +10472,7 @@ function openScreen() {
       const ids = es.filter((e) => e.isIntersecting).map((e) => (panSeen.unobserve(e.target), e.target.dataset.icon)).filter((id) => !appIcons.has(id));
       if (ids.length) void iconsFor(ids).then(() => scrView === V && paintPanApps());
     },
-    { root: el.querySelector("#scrPan"), rootMargin: "200px" },
+    { root: pan, rootMargin: "200px" },
   );
   function paintPanApps(loading = false) {
     const box = el.querySelector("#scrApps");
@@ -10353,39 +10521,51 @@ function openScreen() {
       if (ok) {
         openIds.add(openKey(b));
         b.classList.add("open");
-        setTimeout(() => panShut(el.querySelector("#scrPan")), 250);
+        setTimeout(() => panShut(pan), 250);
       }
     }
-    setTimeout(async () => (await loadRunning(), paintPanApps()), 1500);
+    setTimeout(async () => (void loadWins(), await loadRunning(), scrView === V && paintPanApps()), 1500);
   });
+  let volT = null, volHeld = false;
   const paintPanVol = (d) => {
-    if (!d) return;
+    // (while a finger is on the bar an older answer never pulls it back)
+    if (!d || volHeld) return;
     el.querySelector("#scrVol").disabled = false;
     el.querySelector("#scrVol").value = String(d.level ?? 0);
+    el.querySelector("#scrVol").style.setProperty("--p", `${d.level ?? 0}%`);
     el.querySelector("#scrVolN").textContent = String(d.level ?? 0);
-    el.querySelector('[data-pan="mute"]').classList.toggle("on", Boolean(d.muted));
+    const m = el.querySelector('[data-pan="mute"]');
+    soundIcon(m, !d.muted);
+    m.classList.toggle("on", Boolean(d.muted));
   };
-  let volT = null;
+  const sendVol = async () => {
+    const r = await cmd("vol.set", { level: Number(el.querySelector("#scrVol").value) }, 6000);
+    r.ok ? paintPanVol(r.data) : fail(r);
+  };
   el.querySelector("#scrVol").addEventListener("input", (e) => {
-    const level = Number(e.target.value);
-    el.querySelector("#scrVolN").textContent = String(level);
-    clearTimeout(volT);
-    volT = setTimeout(async () => paintPanVol((await cmd("vol.set", { level }, 6000)).data), 120);
+    volHeld = true;
+    el.querySelector("#scrVolN").textContent = e.target.value;
+    e.target.style.setProperty("--p", `${e.target.value}%`);
+    volT ??= setTimeout(() => ((volT = null), volHeld && void sendVol()), 160);
   });
-  el.querySelector("#scrPan").addEventListener("click", async (e) => {
+  el.querySelector("#scrVol").addEventListener("change", () => {
+    clearTimeout(volT);
+    volT = null;
+    volHeld = false;
+    void sendVol();
+  });
+  pan.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-pan]");
-    if (!b) return;
+    if (!b || b.classList.contains("busy")) return;
     buzz(8);
     const a = b.dataset.pan;
-    if (a === "mute") return paintPanVol((await cmd("vol.mute", {}, 6000)).data);
-    if (b.classList.contains("busy")) return;
     // (busy right away; the spinner only once it takes more than a moment)
     const slow = setTimeout(() => b.classList.add("busy"), 150);
-    const r = await cmd(a, {}, 8000);
+    const r = await cmd(a === "mute" ? "vol.mute" : a, {}, 8000);
     clearTimeout(slow);
     b.classList.remove("busy");
     if (!r.ok) return fail(r);
-    if (a === "screen.off") toast("طفّينا شاشة البيسي (حرّك الماوس وترجع)");
+    if (a === "mute") paintPanVol(r.data);
   });
   // ---- an open program's own things (owner, 2026-10-30: «جيب برنامج قدام أو صغّره أو كبّره»): window states only ----
   // The sheet stays open until he leaves it (owner, 2026-10-30: «خلي الصفحه هذي ما تنشال لين اطلع منها»), says where the
@@ -10456,13 +10636,14 @@ function openScreen() {
       label.textContent = ACT_LABEL[act];
     };
     if (act === "close") {
+      if (V.turn) await setWide(false); // (the question reads upright)
       if (!(await ask(`نسكّر ${name}؟`, "ينقفل على البيسي.", "سكّره"))) return;
       F.busy = true;
       b.classList.add("busy");
       const ok = await closeFlow("apps.close", who, name);
       unbusy();
       if (ok && actFor === F) panShut(actSheet);
-      return void setTimeout(async () => (await loadRunning(), paintPanApps()), 1200);
+      return void setTimeout(async () => (void loadWins(), await loadRunning(), scrView === V && paintPanApps()), 1200);
     }
     F.busy = true;
     b.classList.add("busy");
@@ -10484,8 +10665,8 @@ function openScreen() {
     if (act === "watch") {
       // watch that program alone (and its window comes back up first if it was small)
       panShut(actSheet);
-      scrWin = { id: `window:${r.data.hwnd}:0`, title: r.data.title || name, key: "" };
-      paintTools();
+      scrWin = { id: `window:${r.data.hwnd}:0`, title: r.data.title || name };
+      paintSrc();
       V.tries = 0;
       toast(`نوريك ${name} بس`);
       return void connect();
@@ -10544,44 +10725,41 @@ function openScreen() {
   });
 
   // ---- what to watch: a screen, or one program's window ----
-  function openSrc() {
-    paintSrc();
-    panShow(el.querySelector("#scrSrc"));
-    void loadWins();
-  }
   function paintSrc() {
-    const mons = el.querySelector("#scrSrcMons");
-    el.querySelector(".srcmons").hidden = scrScreens.length < 2;
-    mons.innerHTML = scrScreens.map((s) => `<button data-mon="${esc(s.id)}" class="${!scrWin && s.id === (SCR.id ?? scrScreens[0]?.id) ? "on" : ""}"><b>${s.primary ? `الشاشة ${s.n} · الأساسية` : `الشاشة ${s.n}`}</b><small dir="ltr">${s.w}×${s.h}</small></button>`).join("");
-    el.querySelector("#scrSrcWins").innerHTML = winListHtml();
+    const box = el.querySelector("#scrViewSrc");
+    // (drawn again only when something changed, the row stays where the finger left it)
+    const html = scrSrcHtml(true);
+    if (box._html !== html) {
+      const at = box.scrollLeft;
+      box.innerHTML = box._html = html;
+      box.scrollLeft = at;
+      const on = box.querySelector(".on"), k = scrWin?.id ?? SCR.id ?? "";
+      if (on && box._on !== k) (box._on = k), (box.scrollLeft += on.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - on.offsetWidth) / 2);
+    }
     el.querySelectorAll("#scrSrcQ button").forEach((b) => b.classList.toggle("on", b.dataset.q === SCR.q));
     el.querySelector("#scrSrcQHint").textContent = SCR_Q_HINT[SCR.q] ?? "";
   }
-  el.addEventListener("scr-wins", () => el.querySelector("#scrSrc").classList.contains("on") && paintSrc());
-  el.querySelector("#scrSrc").addEventListener("click", (e) => {
-    const qb = e.target.closest("#scrSrcQ [data-q]");
-    if (qb) {
-      buzz(8);
-      SCR.q = qb.dataset.q;
-      keepScr();
-      paintSrc();
-      paintScrPrefs();
-      void cmd("scr.set", { q: SCR.q, sound: SCR.sound }, 6000);
-      return toast(`الوضوح: ${Q_NAME[SCR.q]}`);
-    }
-    const m = e.target.closest("[data-mon]");
-    const w = e.target.closest("[data-win]");
-    if (!m && !w) return;
+  el.addEventListener("scr-wins", paintSrc);
+  el.querySelector("#scrSrcQ").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-q]");
+    if (!b) return;
     buzz(8);
-    if (m) {
-      SCR.id = m.dataset.mon;
-      keepScr();
-      scrWin = null;
-    } else pickWin(w.dataset.win);
-    panShut(el.querySelector("#scrSrc"));
-    paintTools();
-    paintWins();
+    SCR.q = b.dataset.q;
+    keepScr();
+    paintSrc();
+    paintScrPrefs();
+    void cmd("scr.set", { q: SCR.q, sound: SCR.sound }, 6000).then((r) => (r.ok ? toast(`الوضوح: ${Q_NAME[SCR.q]}`) : fail(r)));
+  });
+  el.querySelector("#scrViewSrc").addEventListener("click", (e) => {
+    const was = scrWin?.id ?? scrPicked()?.id;
+    if (!pickSrc(e)) return;
+    panShut(pan);
+    paintSrc();
+    // (the one already on: nothing to start again)
+    if (V.live && was === (scrWin?.id ?? scrPicked()?.id)) return;
     V.tries = 0;
+    V.z = { s: 1, x: 0, y: 0 };
+    v.style.transform = "";
     void connect();
   });
 
@@ -10589,13 +10767,13 @@ function openScreen() {
   const REC_MAX = 180;
   const recType = () => ["video/mp4;codecs=avc1,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find((t) => window.MediaRecorder?.isTypeSupported?.(t)) ?? "";
   function recPaint() {
-    const b = el.querySelector('[data-do="rec"]');
     const R = V.rec;
-    b.classList.toggle("on", Boolean(R));
-    if (!R) return void (b.querySelector(".rn").textContent = "سجّل");
-    const s = Math.floor((Date.now() - R.at) / 1000);
-    b.querySelector(".rn").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-    if (s >= REC_MAX) recStop("long");
+    const s = R ? Math.floor((Date.now() - R.at) / 1000) : 0;
+    each("rec", (b) => {
+      b.classList.toggle("on", Boolean(R));
+      b.querySelector(".rn").textContent = R ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "سجّل";
+    });
+    if (R && s >= REC_MAX) recStop("long");
   }
   function recStart() {
     if (!V.live || !v.srcObject || !v.videoWidth) return toast("لحظة، الشاشة ما وصلت للحين", true);
@@ -10687,12 +10865,18 @@ function openScreen() {
     void saveFile(file).then((ok) => ok !== false && toast("صوّرنا الشاشة ✓ اختر «حفظ الصورة»"));
   }
   V.close = () => {
+    removeEventListener("online", V.online);
     V.offTurn?.();
     V.want = false;
     // (a clip still recording is kept: its card shows over the page)
     if (V.rec) recStop("closed");
     clearTimeout(V.slowT);
     clearTimeout(V.noPicT);
+    clearTimeout(V.restT);
+    clearTimeout(V.tapT);
+    clearInterval(V.winT);
+    panSeen.disconnect();
+    if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
     V.panShutAll?.();
     clearTimeout(V.timer);
     clearInterval(V.look);
@@ -10715,24 +10899,27 @@ function openScreen() {
   // the phone's back: an open sheet is shut first (and the view keeps a back step of its own again), else the view closes
   const onBack = () => {
     const open = el.querySelector(".scr-pan.on");
-    if (!open || scrView !== V) return closeScreen(true);
-    panShut(open);
+    if (scrView !== V || (!open && !V.wide)) return closeScreen(true);
+    open ? panShut(open) : void setWide(false);
     el._layer = openLayer(onBack);
   };
   overlayOpen(el, onBack);
+  layout();
+  paintSrc();
+  recPaint();
   void connect();
   // (said once on this phone: the way out without the «×»)
   try {
     if (!localStorage.getItem("nk-scr-swipe")) {
       localStorage.setItem("nk-scr-swipe", "1");
-      setTimeout(() => scrView === V && toast("اسحب لتحت عشان تسكّر الشاشة"), 2500);
+      setTimeout(() => scrView === V && toast("اسحب الصورة لتحت عشان تسكّرها"), 2500);
     }
   } catch {}
 }
 // each screen's picture on the tab = the last frame this phone saw of it (the PC sends no pictures: taking them crashed it)
 function scrPics() {
   try {
-    return JSON.parse(localStorage.getItem("nk-scr-pics") || "{}") || {};
+    return JSON.parse(localStorage.getItem(`nk-scr-pics:${saved()?.id ?? ""}`) || "{}") || {};
   } catch {
     return {};
   }
@@ -10740,7 +10927,7 @@ function scrPics() {
 function keepScrPic(V) {
   try {
     const v = V.v;
-    const id = V.sid || SCR.id || scrScreens.find((x) => x.primary)?.id;
+    const id = V.sid;
     if (!id || !v?.videoWidth) return;
     const c = document.createElement("canvas");
     c.width = 480;
@@ -10748,7 +10935,7 @@ function keepScrPic(V) {
     c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
     const url = c.toDataURL("image/jpeg", 0.7);
     if (url.length < 200) return;
-    localStorage.setItem("nk-scr-pics", JSON.stringify({ ...scrPics(), [id]: url }));
+    localStorage.setItem(`nk-scr-pics:${saved()?.id ?? ""}`, JSON.stringify({ ...scrPics(), [id]: url }));
     const s = scrScreens.find((x) => x.id === id);
     if (s) s.thumb = url;
   } catch {}
@@ -10756,24 +10943,29 @@ function keepScrPic(V) {
 function closeScreen(said, fromBack = false) {
   const V = scrView;
   if (!V) return;
-  if (V.live) keepScrPic(V);
+  if (V.live && V.el.classList.contains("is-live")) keepScrPic(V);
   scrView = null;
+  scrWin = null;
   V.close();
   overlayDone(V.el, fromBack === true || said === true);
   if (typeof said === "string") toast(said, true);
   releaseScreenAwake();
-  if (tab === "screen") paintScrMons();
+  if (tab === "screen") paintScrTab();
 }
 // the phone's screen stays on while the PC's screen is on it
+// (one lock at a time: each new link used to take another and leave the one before it, so the phone stayed lit after closing)
 let scrLock = null;
 async function keepScreenAwake() {
+  if (scrLock && !scrLock.released) return;
   try {
-    scrLock = await navigator.wakeLock?.request("screen");
+    const l = await navigator.wakeLock?.request("screen");
+    if (!scrView) return void l?.release().catch(() => {});
+    scrLock = l ?? null;
   } catch {}
 }
 function releaseScreenAwake() {
   try {
-    scrLock?.release();
+    void scrLock?.release().catch(() => {});
   } catch {}
   scrLock = null;
 }
@@ -10784,7 +10976,8 @@ document.addEventListener("visibilitychange", () => {
   clearTimeout(V.awayT);
   if (document.hidden) {
     V.awayT = setTimeout(() => {
-      if (scrView !== V || !document.hidden) return;
+      // (the small window over other apps: still watched)
+      if (scrView !== V || !document.hidden || V.inPip?.()) return;
       clearTimeout(V.timer);
       clearInterval(V.look);
       V.gen = (V.gen ?? 0) + 1;
@@ -10798,13 +10991,15 @@ document.addEventListener("visibilitychange", () => {
     }, 8000);
   } else {
     void keepScreenAwake();
+    // (an iPhone stops the video while the page is away)
+    if (V.live) V.v.play().catch(() => {});
     // (after the page's own link check: back from a long hide it starts the direct link fresh — the screen asked on the old
     // one and its answer was lost, ~12 s, tester 2026-10-30)
     setTimeout(() => scrView === V && V.el.dispatchEvent(new Event("scr-back")), 0);
   }
 });
 
-const TABS = ["games", "pc", "screen", "stat", "set"];
+const TABS = ["games", "pc", "screen", "sounds", "stat", "set"];
 const goTab = (t) => {
   // ("pc:quick:cam" = the PC asked for the camera: it opens and starts sending by itself)
   const [name, cat, act] = String(t ?? "").split(":");
