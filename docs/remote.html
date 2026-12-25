@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <!-- only this page's own scripts run (scripts/remote-page.mjs fills in the policy with their hashes) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TC1nR8coV5g1Xsg0ZJC2LD54vN7objVUN7nsV3cCfUw=' 'sha256-wClVgBepER6UaUvSxEpULgQjcjoSqdrUNRIbRyZLUxg=' 'sha256-pTQRkEJOX1z9Yd+jeJrfrVOSQqvowh/QHfSekuADhAA=' 'sha256-YUs0juvL6DiC5JqUT5wcaz+y09ZPG8TzwN6tSJDL92U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' wss://nuke-relay.nuke-gcc.workers.dev https://www.wikidata.org https://en.wikipedia.org https://ar.wikipedia.org; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TC1nR8coV5g1Xsg0ZJC2LD54vN7objVUN7nsV3cCfUw=' 'sha256-wClVgBepER6UaUvSxEpULgQjcjoSqdrUNRIbRyZLUxg=' 'sha256-KtioGmU5NwVjPiGcIH+/9Es/9AbBp0nvhPMF94v8ldk=' 'sha256-YUs0juvL6DiC5JqUT5wcaz+y09ZPG8TzwN6tSJDL92U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' wss://nuke-relay.nuke-gcc.workers.dev https://www.wikidata.org https://en.wikipedia.org https://ar.wikipedia.org; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0e0a0a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -16,7 +16,7 @@
 <link rel="icon" href="remote-icon.png" />
 <link rel="apple-touch-icon" href="remote-app.png" />
 <title>NUKE GG</title>
-<script src="rx-game.js?v=f292c4467d" defer></script>
+<script src="rx-game.js?v=2d96200e56" defer></script>
 <!-- opens fast: the font never holds the first paint back (the phone's own font shows first; remote-sw.js keeps it on
      the phone for next time). No inline handler (the page's CSP): the script under it turns the sheet on once it loaded -->
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
@@ -1606,6 +1606,21 @@
   .splitb button { flex: 1 1 auto; min-height: 38px; padding: 0 8px; border-radius: 9px; background: transparent; color: rgb(255 255 255 / .6); font-size: var(--fs-body); font-weight: 600; white-space: nowrap; }
   .splitb button.on { color: #fff; text-shadow: 1px 1px 0 #000; image-rendering: pixelated; background: linear-gradient(rgb(255 255 255 / .06), rgb(0 0 0 / .1)), var(--tex-dark) 0 0 / 16px 16px;
     box-shadow: inset 0 0 0 1.5px rgb(255 201 60 / .85), inset 0 2px 0 rgb(140 118 119 / .4), inset 0 -2px 0 rgb(0 0 0 / .5); }
+  .grsplit { margin: 0 0 8px; }
+  #grBox .splitb button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+  #grBox .splitb svg, .grline > svg { width: 18px; height: 18px; flex: none; }
+  .grnum { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .grnum button { direction: ltr; }
+  .grnum button { font-family: var(--f-num); font-size: 16px; padding: 0 2px; min-height: 42px; }
+  .grnum button.dim { opacity: .3; }
+  .grline { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; color: rgb(255 255 255 / .6); }
+  .grline > svg { margin-inline: 4px 2px; }
+  .grline .grsplit { flex: 1; margin: 0; }
+  .grline input { flex: 1; min-width: 0; width: 0; margin: 0; min-height: 44px; text-align: center; font-family: var(--f-num); font-size: 17px; }
+  .grline i { font-style: normal; }
+  #grSay.bad { color: #ff8a7a; }
+  #grNow .sendrow button { white-space: nowrap; }
+  #grSaveRow { margin-top: 10px; }
   .splitb button.wait { pointer-events: none; opacity: .6; }
   /* one card, its rows parted by a thin line */
   #tab-set .list { padding: 2px 14px; margin-bottom: 0; }
@@ -1820,6 +1835,22 @@
         <div id="sending" class="sending hidden"><div class="dl"><div class="n"><span id="sendName" dir="auto"></span><em id="sendPct"></em></div><div class="bar"><div id="sendBar" style="width:0%"></div></div><div class="sendrow"><small id="sendMore"></small><button id="sendStop" class="ghost">وقّف الإرسال</button></div></div></div>
         <div id="clipBox" class="clip hidden"><p id="clipText" dir="auto"></p><div class="linkrow"><button id="clipCopy">انسخه بجوالك</button><a id="clipOpen" class="hidden" target="_blank" rel="noopener noreferrer">افتحه</a></div><div id="clipMore" class="cliplist hidden"></div></div>
         <p class="hint">الرابط ينفتح بمتصفح البيسي، والكلام تقدر تلصقه بالبيسي. الصور والملفات تنحفظ بالتنزيلات ← «من الجوال».</p>
+      </section>
+      <section data-cat="send" id="grBox">
+        <h2><span>حمّل أي رابط</span></h2>
+        <textarea id="grIn" class="search sendbox" rows="2" dir="auto" placeholder="الصق الرابط هنا…" autocomplete="off"></textarea>
+        <div class="splitb grsplit" data-k="take" role="group" aria-label="وش تبي تنزّل"><button type="button" data-v="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M16 4v16M3 12h18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>مقطع</button><button type="button" data-v="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>صوت</button><button type="button" data-v="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg>صورة</button></div>
+        <div class="splitb grsplit grnum" data-k="side" data-when="video" style="--n:4" role="group" aria-label="الجودة"><button type="button" data-v="4320">8K</button><button type="button" data-v="2160">4K</button><button type="button" data-v="1440">1440</button><button type="button" data-v="1080">1080</button><button type="button" data-v="720">720</button><button type="button" data-v="480">480</button><button type="button" data-v="360">360</button><button type="button" data-v="240">240</button></div>
+        <div class="splitb grsplit grnum" data-k="fps" data-when="video" style="--n:2" role="group" aria-label="الفريمات"><button type="button" data-v="0">60 FPS</button><button type="button" data-v="30">30 FPS</button></div>
+        <div class="splitb grsplit grnum" data-k="box" data-when="video" style="--n:6" role="group" aria-label="الصيغة"><button type="button" data-v="mp4">MP4</button><button type="button" data-v="mkv">MKV</button><button type="button" data-v="mov">MOV</button><button type="button" data-v="webm">WebM</button><button type="button" data-v="avi">AVI</button><button type="button" data-v="gif">GIF</button></div>
+        <div class="splitb grsplit grnum" data-k="sound" data-when="sound" style="--n:6" role="group" aria-label="الصيغة"><button type="button" data-v="mp3">MP3</button><button type="button" data-v="m4a">M4A</button><button type="button" data-v="wav">WAV</button><button type="button" data-v="flac">FLAC</button><button type="button" data-v="ogg">OGG</button><button type="button" data-v="opus">OPUS</button></div>
+        <div class="splitb grsplit grnum" data-k="kbps" data-when="sound" style="--n:5" role="group" aria-label="قوة الصوت"><button type="button" data-v="320">320</button><button type="button" data-v="256">256</button><button type="button" data-v="192">192</button><button type="button" data-v="128">128</button><button type="button" data-v="96">96</button></div>
+        <div class="splitb grsplit grnum" data-k="pic" data-when="pic" style="--n:3" role="group" aria-label="الصيغة"><button type="button" data-v="jpg">JPG</button><button type="button" data-v="png">PNG</button><button type="button" data-v="webp">WebP</button></div>
+        <div class="grline" data-when="video sound" role="group" aria-label="قص"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><input id="grFrom" class="search" inputmode="text" dir="ltr" placeholder="0:00" aria-label="من" autocomplete="off" /><i>–</i><input id="grTill" class="search" inputmode="text" dir="ltr" placeholder="0:00" aria-label="إلى" autocomplete="off" /></div>
+        <div class="grline" data-when="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg><div class="splitb grsplit grnum" data-k="subs" data-multi style="--n:6" role="group" aria-label="الكلام المكتوب"><button type="button" data-v="ar">AR</button><button type="button" data-v="en">EN</button><button type="button" data-v="fr">FR</button><button type="button" data-v="es">ES</button><button type="button" data-v="tr">TR</button><button type="button" data-v="hi">HI</button></div></div>
+        <div class="splitb grsplit" data-k="to" role="group" aria-label="وين يروح"><button type="button" data-v="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>البيسي</button><button type="button" data-v="here"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>جوالي</button></div>
+        <div class="linkrow"><button id="grPaste" class="ghost">الصق</button><button id="grGo" disabled>حمّل</button></div>
+        <div id="grNow" class="sending hidden"><div class="dl"><div class="n"><span id="grName" dir="auto"></span><em id="grPct"></em></div><div class="bar"><div id="grBar" style="width:0%"></div></div><div class="sendrow"><small id="grSay"></small><button id="grStop" class="ghost">وقّفه</button></div></div><div id="grSaveRow" class="linkrow hidden"><button id="grSave">احفظه بجوالك</button></div></div>
       </section>
       <section data-cat="send" id="sbBox">
         <h2><span>للساوند بورد</span></h2>
@@ -2679,7 +2710,7 @@ const loadJsQR = () =>
     : new Promise((resolve, reject) => {
         const sc = document.createElement("script");
         // our own copy (jsQR 1.4.0, Apache-2.0, jsqr-LICENSE.txt next to it): nothing from another site runs on this page
-        sc.src = "jsqr.js?v=f292c4467d";
+        sc.src = "jsqr.js?v=2d96200e56";
         sc.onload = () => resolve(window.jsQR);
         sc.onerror = reject;
         document.head.appendChild(sc);
@@ -3384,6 +3415,23 @@ const ERR = {
   REMOTE_OFF: "التحكم من الجوال طافي. شغّله من NUKE GG ← «جوالك» بالبيسي.",
   REMOTE_NOT_ALLOWED: "هذا الأمر يحتاج تحديث NUKE GG على البيسي.",
   REMOTE_FAILED: "ما زبط على البيسي. جرّب مرة ثانية.",
+  GR_BAD_URL: "الرابط مو صحيح. انسخه كامل من الموقع.",
+  GR_LIST: "هذي قائمة كاملة. حمّلها من «حمّل وحوّل» بالبيسي وتختار اللي تبيه.",
+  GR_NONE: "ما لقينا مقطع بهالرابط.",
+  GR_DRM: "هالموقع يقفل مقاطعه بحماية، وما تنزل من أي برنامج.",
+  GR_LOGIN: "هذا يبي حساب أو خاص، فما ينزل من هنا.",
+  GR_AGE: "الموقع يبي يتأكد من العمر بحساب، فما ينزل من هنا.",
+  GR_GONE: "المقطع انحذف أو الرابط غلط.",
+  GR_BOT: "الموقع وقّف التنزيل من شبكة البيسي شوي. جرّب بعد كم دقيقة.",
+  GR_GEO: "المقطع مقفول ببلدك.",
+  GR_NET: "البيسي ما وصل للموقع. شيك على النت والرابط.",
+  GR_LATER: "هذا بث شغّال أو ما بدأ. جرّب بعد ما يخلص.",
+  GR_BUSY: "الموقع يقول طلبات كثيرة. جرّب بعد شوي.",
+  GR_SPACE: "مساحة البيسي ما تكفي.",
+  GR_NO_SOUND: "ما فيه صوت.",
+  GR_NO_FILM: "هذا صوت بس، ما فيه صورة.",
+  GR_FAIL: "ما ضبط. جرّب مرة ثانية.",
+  GR_SITE: "الموقع ما سلّم الملف. جرّب مرة ثانية، أو جودة ثانية.",
   SB_OLD: "الساوند بورد اللي بالبيسي قديم. حدّث NUKE GG على البيسي.",
   SB_OFF: "الساوند بورد طافي بالبيسي. افتحه هناك واضغط «استخدم الساوند بورد».",
   SB_MISSING: "الساوند بورد مو موجود بنسخة NUKE GG اللي بالبيسي. حدّثه.",
@@ -3896,6 +3944,125 @@ for (const [btn, input] of [["pickPhoto", "photoIn"], ["pickFile", "fileIn"]]) {
     if (list.length) sendFiles(list);
   });
 }
+
+// «حمّل أي رابط» (owner, 2026-12-25, his pick «من الجوال»): the PC downloads it (electron/remote/grab.cjs); it stays there, or comes
+// to this phone the way «ملفات البيسي» does («احفظه» is his own press: a phone saves only from a tap)
+const GR_KEY = "nk-grab";
+const grab = { take: "video", side: "1080", fps: "0", box: "mp4", sound: "mp3", kbps: "320", pic: "jpg", subs: [], to: "pc", ...(() => { try { return JSON.parse(localStorage.getItem(GR_KEY) || "{}"); } catch { return {}; } })() };
+if (!Array.isArray(grab.subs)) grab.subs = [];
+let grJob = null, grFile = null;
+const grRows = [...document.querySelectorAll("#grBox [data-k]")];
+// (what isn't on the phone's rows any more goes back to the first of its row)
+for (const el of grRows) {
+  const has = (v) => Boolean(el.querySelector(`[data-v="${CSS.escape(String(v))}"]`));
+  const k = el.dataset.k;
+  if ("multi" in el.dataset) grab[k] = grab[k].filter(has);
+  else if (!has(grab[k])) grab[k] = el.querySelector("button").dataset.v;
+}
+/** Phones play up to 1080 of what the sites have; a bigger one stays on the PC. */
+const grTooBig = (v) => grab.to === "here" && Number(v) > 1080;
+function grPicks() {
+  if (grTooBig(grab.side)) grab.side = "1080";
+  for (const el of grRows) {
+    const k = el.dataset.k;
+    for (const b of el.querySelectorAll("button")) {
+      const on = "multi" in el.dataset ? grab[k].includes(b.dataset.v) : b.dataset.v === String(grab[k]);
+      b.classList.toggle("on", on);
+      b.classList.toggle("dim", k === "side" && grTooBig(b.dataset.v));
+      b.setAttribute("aria-pressed", String(on));
+    }
+  }
+  for (const el of document.querySelectorAll("#grBox [data-when]")) el.classList.toggle("hidden", !el.dataset.when.split(" ").includes(grab.take));
+  document.querySelector('#grBox [data-k="kbps"]').classList.toggle("hidden", grab.take !== "sound" || ["wav", "flac"].includes(grab.sound));
+}
+for (const el of grRows)
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    buzz(6);
+    const k = el.dataset.k, v = b.dataset.v;
+    if (k === "side" && grTooBig(v)) return toast("جوالك يشغّل لين 1080. الأعلى خلّه للبيسي.");
+    grab[k] = "multi" in el.dataset ? (grab[k].includes(v) ? grab[k].filter((x) => x !== v) : [...grab[k], v]) : v;
+    try { localStorage.setItem(GR_KEY, JSON.stringify(grab)); } catch {}
+    grPicks();
+  });
+grPicks();
+/** "1:30" / "90" → seconds; nothing written = 0, not a time = null. */
+const grSecs = (id) => {
+  const t = $(id).value.trim().replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  if (!t) return 0;
+  return /^\d{1,5}(:\d{1,2}){0,2}$/.test(t) ? t.split(":").reduce((n, x) => n * 60 + Number(x), 0) : null;
+};
+const grUrl = () => /https?:\/\/\S{4,}/i.exec($("grIn").value)?.[0] ?? "";
+$("grIn").addEventListener("input", () => ($("grGo").disabled = !grUrl()));
+$("grPaste").addEventListener("click", async () => {
+  buzz(6);
+  try {
+    $("grIn").value = (await navigator.clipboard.readText()).trim();
+    $("grIn").dispatchEvent(new Event("input"));
+  } catch {
+    toast("ما قدرنا نقرأ المنسوخ. الصقه بنفسك بالمربع", true);
+  }
+});
+const GR_SAYS = { look: "نشوف وش فيه…", wait: "ينتظر دوره", tool: "البيسي يجهّز الأداة، أول مرة بس", get: "ينزل على البيسي", join: "نجمعه", turn: "نحوّله" };
+function grShow({ name, pct = null, say, bad = false, stop = false, save = false }) {
+  $("grNow").classList.remove("hidden");
+  if (name) $("grName").textContent = name;
+  $("grPct").textContent = pct ? `${Math.floor(pct * 100)}%` : "";
+  $("grBar").style.width = `${Math.max(pct === null ? 0 : 3, (pct ?? 0) * 100)}%`;
+  $("grSay").textContent = say;
+  $("grSay").classList.toggle("bad", bad);
+  $("grStop").classList.toggle("hidden", !stop);
+  $("grSaveRow").classList.toggle("hidden", !save);
+}
+async function grWatch(id, here) {
+  let miss = 0;
+  while (grJob === id) {
+    await new Promise((r) => setTimeout(r, 1200));
+    if (grJob !== id) return;
+    const r = await cmd("gr.job", { id });
+    if (!r.ok) {
+      // (a link that dropped for a moment is not a failed download)
+      if (r.error === "REMOTE_GONE" || ++miss > 20) return grShow({ say: ERR[r.error] ?? ERR.REMOTE_FAILED, bad: true });
+      continue;
+    }
+    miss = 0;
+    const d = r.data;
+    if (d.live) { grShow({ name: d.title ?? "", pct: d.pct, say: GR_SAYS[d.state] ?? "", stop: true }); continue; }
+    if (d.state === "stop") return grShow({ say: "وقّفته" });
+    if (d.state === "fail") return grShow({ say: ERR[d.error] ?? ERR.GR_FAIL, bad: true });
+    buzz(20);
+    if (!here) return grShow({ name: d.title, pct: 1, say: `نزل على البيسي ✓ ${d.bytes ? sizeWord(Math.max(MB, d.bytes)) : ""}${d.nowords ? " · بدون الكلام المكتوب، الموقع ما عطانا إياه" : ""}` });
+    if (d.bytes > takeLimit()) return grShow({ name: d.title, pct: 1, say: `نزل على البيسي (${sizeWord(d.bytes)})، بس كبير على جوالك الحين. ${direct() ? "" : "خلّ جوالك على واي فاي البيسي، أو "}اختر جودة أقل.`, bad: true });
+    grShow({ name: d.title, pct: 0, say: "يوصل لجوالك…" });
+    const file = await takeFile({ grab: id }, (p) => grShow({ pct: p, say: "يوصل لجوالك…" }));
+    if (grJob !== id) return;
+    if (!file) return grShow({ say: "ما وصل كامل. تلقاه بالبيسي.", bad: true });
+    if (file.streamed) return grShow({ pct: 1, say: "انحفظ بتنزيلات جوالك ✓" });
+    grFile = file;
+    return grShow({ pct: 1, say: "وصل ✓", save: true });
+  }
+}
+$("grGo").addEventListener("click", async () => {
+  const url = grUrl();
+  if (!url) return;
+  const from = grab.take === "pic" ? 0 : grSecs("grFrom"), till = grab.take === "pic" ? 0 : grSecs("grTill");
+  if (from === null || till === null || (till && till <= from)) return toast("اكتب الوقت مثل 1:30، والنهاية بعد البداية", true);
+  buzz();
+  const here = grab.to === "here";
+  const done = working($("grGo"), "نرسله…");
+  const r = await cmd("gr.get", { url, take: grab.take, side: Number(grab.side), fps: Number(grab.fps), box: grab.box, sound: grab.sound, kbps: Number(grab.kbps), pic: grab.pic, subs: grab.subs, from, till, here });
+  done();
+  if (!r.ok) return fail(r);
+  for (const i of ["grIn", "grFrom", "grTill"]) $(i).value = "";
+  $("grGo").disabled = true;
+  grFile = null;
+  grJob = r.data.id;
+  grShow({ name: url.replace(/^https?:\/\/(www\.)?/i, "").slice(0, 60), say: GR_SAYS.look, stop: true });
+  void grWatch(grJob, here);
+});
+$("grStop").addEventListener("click", () => (buzz(8), grJob && void cmd("gr.stop", { id: grJob })));
+$("grSave").addEventListener("click", () => grFile && void saveFile(grFile));
 
 // «للساوند بورد» (owner, 2026-11-03: «ارسل للساوند بورد رابط او مقطع او اي شي… ويحوله صوت بالبيسي»): a link or a file becomes a
 // sound on the PC's soundboard (its own «صوت من رابط» / add files there); the line under says how it goes until it's in
@@ -6598,7 +6765,7 @@ async function streamSink(name, size, type) {
   };
 }
 async function takeFile(f, onProgress) {
-  const b = await cmd("files.begin", { root: fRootOf(f), path: fPathOf(f).join("/") });
+  const b = f.grab ? await cmd("gr.take", { id: f.grab }) : await cmd("files.begin", { root: fRootOf(f), path: fPathOf(f).join("/") });
   if (!b.ok || !b.data) return fail(b), null;
   const { fid, name, kind } = b.data;
   const raw = direct();
