@@ -4,7 +4,7 @@
 //       copy kept here (slow or no internet) — and the new one is kept for next time
 //     • the Supabase library (only when there's no relay of ours) and the font files: fixed versions that never change →
 //       straight from here
-//     • the logo, the icons, the manifest, the game / QR scripts next to it (rx-game.js, jsqr.js) and the font list: from
+//     • the logo, the icons, the manifest, the game / QR / download scripts next to it (rx-game.js, jsqr.js, nk-*.js) and the font list: from
 //       here, refreshed behind
 //     • a cache that fails (storage full, a private window, a store gone bad) never stops anything: then from the internet
 //     Only remote.html and its own files: the other pages next to it (admin.html…) are never touched.
@@ -14,7 +14,7 @@
 //  2. Shows the notifications the PC sends (Web Push):
 //     • short title + one line; a newer one of the same kind replaces the older (`tag`), so they don't pile up
 //     • tapping one opens the page on its tab (e.g. «الحالة» for "the RAM is full")
-const CACHE = "nk-remote-v4-2d96200e56";
+const CACHE = "nk-remote-v4-88f542b56a";
 const PAGE_WAIT = 1500; // ms the internet gets before the kept page is shown
 
 self.addEventListener("install", (event) => {
@@ -91,7 +91,7 @@ self.addEventListener("fetch", (event) => {
   if (/\/(send|challenge)\.html/.test(req.referrer || "")) return;
   if (fixed(u)) return event.respondWith(keptFirst(req));
   if (here(u) && /\/remote\.html$/.test(u.pathname)) return event.respondWith(pageFirst(event, req, pageKey(u)));
-  if ((here(u) && /\/remote-(icon|app)\.png$|\/remote-logo\.webp$|\/(tab|ban)-[a-z]+\.jpg$|\/remote\.webmanifest$|\/(rx-game|jsqr)\.js$/.test(u.pathname)) || u.hostname === "fonts.googleapis.com") return event.respondWith(keptThenFresh(event, req));
+  if ((here(u) && /\/remote-(icon|app)\.png$|\/remote-logo\.webp$|\/(tab|ban)-[a-z]+\.jpg$|\/remote\.webmanifest$|\/(rx-game|jsqr|nk-grab|nk-kit|nk-mp3|nk-mb)\.js$/.test(u.pathname)) || u.hostname === "fonts.googleapis.com") return event.respondWith(keptThenFresh(event, req));
 });
 
 // good answers only (a broken one would stick)
